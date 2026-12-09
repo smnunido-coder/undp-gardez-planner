@@ -53,6 +53,9 @@ async function SiteDetail({
           {site.id} · {site.programme || "Programme not set"} · {[site.villages, site.district, site.province].filter(Boolean).join(", ")}
         </p>
         {project ? <p className="mt-1 text-sm">Part of {project.shortName}</p> : null}
+        <a className="mt-2 inline-block text-sm font-medium text-primary" href={`https://www.openstreetmap.org/directions?to=${site.lat}%2C${site.lng}`} target="_blank" rel="noopener">
+          Directions
+        </a>
       </div>
       <Banner notice={one(query.notice)} error={one(query.error)} />
       <Card className="grid gap-2 p-4 text-sm sm:grid-cols-2">

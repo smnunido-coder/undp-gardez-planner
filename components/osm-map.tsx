@@ -31,13 +31,15 @@ function popupHtml(pin: MapPin): string {
     value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character);
   const body = pin.lines.map((line) => `<p style="margin:4px 0">${escape(line)}</p>`).join("");
   const link = pin.href ? `<p style="margin:6px 0 0"><a href="${escape(pin.href)}">Open this site</a></p>` : "";
-  return `<div style="font:14px/1.4 sans-serif;color:#1c2834"><strong>${escape(pin.title)}</strong>${pin.detail ? `<div style="color:#5c6b7a">${escape(pin.detail)}</div>` : ""}${body}${link}</div>`;
+  const directions = `<p style="margin:6px 0 0"><a href="https://www.openstreetmap.org/directions?to=${pin.lat}%2C${pin.lng}" target="_blank" rel="noopener">Directions</a></p>`;
+  return `<div style="font:14px/1.4 sans-serif;color:#1c2834"><strong>${escape(pin.title)}</strong>${pin.detail ? `<div style="color:#5c6b7a">${escape(pin.detail)}</div>` : ""}${body}${link}${directions}</div>`;
 }
 
 export function OsmMap({
   pins,
   focus,
   tagging,
+  expanded,
   onProject,
   onTag,
   onPlace,
@@ -45,6 +47,7 @@ export function OsmMap({
   pins: MapPin[];
   focus: { lat: number; lng: number; zoom: number } | null;
   tagging: boolean;
+  expanded: boolean;
   onProject: (id: string) => void;
   onTag: (id: string) => void;
   onPlace: (lat: number, lng: number) => void;
@@ -124,6 +127,12 @@ export function OsmMap({
     if (!focus || !ready) return;
     mapRef.current?.flyTo([focus.lat, focus.lng], focus.zoom, { duration: 0.6 });
   }, [focus, ready]);
+
+  useEffect(() => {
+    if (!ready) return;
+    const timer = window.setTimeout(() => mapRef.current?.invalidateSize(), 50);
+    return () => window.clearTimeout(timer);
+  }, [expanded, ready]);
 
   return (
     <>

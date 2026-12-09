@@ -59,6 +59,7 @@ export function ProjectMap({
   const [selectedId, setSelectedId] = useState(initialId ?? "");
   const [selectedTagId, setSelectedTagId] = useState("");
   const [tagging, setTagging] = useState(false);
+  const [full, setFull] = useState(false);
   const [draft, setDraft] = useState<{ lat: number; lng: number } | null>(null);
 
   const programmes = useMemo(
@@ -164,7 +165,7 @@ export function ProjectMap({
   }, [province]);
 
   return (
-    <div className="space-y-3">
+    <div className={full ? "fixed inset-0 z-[1000] flex flex-col gap-3 overflow-auto bg-[#f4f7fb] p-3" : "space-y-3"}>
       <div className="grid gap-2 sm:grid-cols-3">
         <select
           id="map-programme"
@@ -213,16 +214,20 @@ export function ProjectMap({
         >
           {tagging ? "Stop tagging" : "Tag a place"}
         </Button>
+        <Button type="button" variant="outline" onClick={() => setFull((current) => !current)}>
+          {full ? "Exit full screen" : "Full screen"}
+        </Button>
         {tagging ? <p className="text-sm text-muted-foreground">Tap the map on the village or site.</p> : null}
       </div>
 
-      <div className="grid items-start gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,24rem)]">
-        <div className="relative overflow-hidden rounded-lg border border-border bg-[#e7f0f8]">
-          <div className="relative z-0 h-[70vh] min-h-[28rem]">
+      <div className={`grid items-start gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(16rem,24rem)] ${full ? "min-h-0 flex-1" : ""}`}>
+        <div className={`relative overflow-hidden rounded-lg border border-border bg-[#e7f0f8] ${full ? "h-full" : ""}`}>
+          <div className={`relative z-0 min-h-[28rem] ${full ? "h-[calc(100dvh-9rem)]" : "h-[70vh]"}`}>
             <OsmMap
               pins={pins}
               focus={focus}
               tagging={tagging}
+              expanded={full}
               onProject={(id) => {
                 setSelectedTagId("");
                 setDraft(null);
@@ -267,7 +272,7 @@ export function ProjectMap({
           ) : null}
         </div>
 
-        <aside className="order-first flex h-[50vh] min-h-[16rem] flex-col overflow-hidden rounded-lg border border-border bg-white sm:order-none sm:h-[70vh] sm:min-h-[28rem]">
+        <aside className={`order-first flex min-h-[16rem] flex-col overflow-hidden rounded-lg border border-border bg-white sm:order-none ${full ? "h-[calc(100dvh-9rem)]" : "h-[50vh] sm:h-[70vh] sm:min-h-[28rem]"}`}>
           <div className="border-b border-border px-4 py-3">
             <h2 className="font-semibold text-navy">Project details</h2>
             <p className="text-xs text-muted-foreground">Tap a pin or a name. The details stay in this box.</p>
@@ -342,6 +347,9 @@ function TagOverlay({
       <p className="mt-2 text-sm text-muted-foreground">{projectName || "No project linked"}</p>
       {tag.note ? <p className="mt-2 text-sm leading-5">{tag.note}</p> : null}
       {tag.createdByName ? <p className="mt-2 text-xs text-muted-foreground">Tagged by {tag.createdByName}</p> : null}
+      <a className="mt-2 inline-block text-sm font-medium text-primary" href={`https://www.openstreetmap.org/directions?to=${tag.lat}%2C${tag.lng}`} target="_blank" rel="noopener">
+        Directions
+      </a>
       {canDelete ? (
         <form action={deleteMapTagAction} className="mt-3">
           <input type="hidden" name="id" value={tag.id} />

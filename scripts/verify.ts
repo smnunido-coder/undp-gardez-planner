@@ -16,6 +16,7 @@ const { btorDocx } = await import("../lib/btor-doc");
 const { listSites } = await import("../lib/site-queries");
 const { keyUpdates } = await import("../lib/key-updates");
 const { siteSymbol } = await import("../lib/tracker");
+const { isStaleBuildError } = await import("../lib/stale-build");
 const { verifyPassword } = await import("../lib/passwords");
 const { PROVINCE_SHAPES } = await import("../lib/geo/southeast");
 
@@ -23,6 +24,13 @@ function assert(condition: unknown, message: string) {
   if (!condition) throw new Error(message);
 }
 
+const staleAction = new Error("Server Action \"409a37a5f5d7bc31119f699cc392df28e6f49e8280\" was not found on the server.\nRead more: https://nextjs.org/docs/messages/failed-to-find-server-action");
+staleAction.name = "UnrecognizedActionError";
+const chunkError = new Error("Loading chunk 123 failed.");
+chunkError.name = "ChunkLoadError";
+assert(isStaleBuildError(staleAction), "stale server action");
+assert(isStaleBuildError(chunkError), "chunk load");
+assert(!isStaleBuildError(new Error("Choose at least one working day.")), "ordinary error stays");
 assert(loginKey("  Yarghal ") === "yarghal", "trim and case");
 assert(loginKey("Saif ur Rehman Ludin") === "ludin", "last word Ludin");
 assert(loginKey("Sayed Samoon Ahmadi") === "ahmadi", "Ahmadi not Samoon");

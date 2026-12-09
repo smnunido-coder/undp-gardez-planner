@@ -8,7 +8,7 @@ export function Pwa() {
 
   useEffect(() => {
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+      navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" }).then((registration) => registration.update()).catch(() => undefined);
     }
     const refresh = () => listQueued().then((items) => setPending(items.length)).catch(() => undefined);
     const sync = () => syncQueued().then(setPending).catch(() => undefined);

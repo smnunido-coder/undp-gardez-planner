@@ -356,7 +356,7 @@ export async function deleteBtorAction(formData: FormData) {
 export async function deleteMissionAction(formData: FormData) {
   await getCurrentUser();
   const id = cleanLine(formData.get("id"), 40);
-  if (formData.get("confirm") !== "yes" || !id) fail(`/missions/${id}`, "mission");
+  if (formData.get("confirm") !== "yes" || !id) fail("/missions", "mission");
   await deleteMission(id);
   redirect("/missions?notice=mission-deleted");
 }

@@ -4,6 +4,7 @@ import { Banner } from "@/components/banner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { deleteMissionAction } from "@/lib/actions";
 import { formatDate } from "@/lib/dates";
 import { statusClass } from "@/lib/labels";
 import { latestBtorsByProject, listMissions, listProjects, listStaff } from "@/lib/queries";
@@ -100,6 +101,16 @@ async function Missions({
                   {mission.btorDone ? "Open the report" : "Write the report"}
                 </Link>
               </p>
+              <form action={deleteMissionAction} className="mt-3 flex flex-wrap items-center gap-3 border-t border-border pt-3">
+                <input type="hidden" name="id" value={mission.id} />
+                <label className="flex items-center gap-2 text-sm">
+                  <input type="checkbox" name="confirm" value="yes" required className="size-5 accent-primary" />
+                  Delete this mission
+                </label>
+                <Button type="submit" variant="destructive" size="sm">
+                  Delete
+                </Button>
+              </form>
             </Card>
           ))}
         </div>

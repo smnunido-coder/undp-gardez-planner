@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { CopyUpdates } from "@/components/copy-updates";
 import { Card } from "@/components/ui/card";
+import { getCurrentUser } from "@/lib/auth";
 import { keyUpdates } from "@/lib/key-updates";
 import { listSites } from "@/lib/site-queries";
 import type { Site } from "@/lib/types";
@@ -42,6 +43,7 @@ function budgetOf(sites: Site[]): string {
 }
 
 async function Summary() {
+  await getCurrentUser();
   const sites = (await listSites()).filter((site) => site.active);
   const updates = keyUpdates(sites);
   const programmes = tally(sites, (site) => site.programme || "Other (programme not confirmed)");

@@ -81,6 +81,17 @@ export type SiteInput = {
   lng: number;
 };
 
+export type SiteSymbol = "infrastructure" | "livelihood" | "solar";
+
+/** Productive assets such as greenhouses, dryers, cold stores, and processing centres count as livelihood. */
+export function siteSymbol(activity: string, sector: string): SiteSymbol {
+  const text = `${activity} ${sector}`.toLowerCase();
+  if (/greenhouse|solar dryer|cold storage|process(?:ing)? cent(?:re|er)|agro-?process/.test(text)) return "livelihood";
+  if (sector.trim().toLowerCase() === "livelihood") return "livelihood";
+  if (text.includes("solar") || sector.toLowerCase().includes("renewable")) return "solar";
+  return "infrastructure";
+}
+
 export function stageFromStatus(status: string): string {
   const value = status.trim().toLowerCase();
   if (value === "ongoing") return "Ongoing";

@@ -15,6 +15,7 @@ const { listStaff, listProjects, listMissions, listWorkplans, listFieldUpdates, 
 const { btorDocx } = await import("../lib/btor-doc");
 const { listSites } = await import("../lib/site-queries");
 const { keyUpdates } = await import("../lib/key-updates");
+const { siteSymbol } = await import("../lib/tracker");
 const { verifyPassword } = await import("../lib/passwords");
 const { PROVINCE_SHAPES } = await import("../lib/geo/southeast");
 
@@ -166,6 +167,11 @@ assert(trackerSites.find((site) => site.id === "SER-P-001")?.projectId === "REV2
 const revive = keyUpdates(trackerSites).find((item) => item.programme === "REVIVE II");
 assert(revive?.text.startsWith("REVIVE II –"), "key update paragraph");
 assert(!revive?.text.includes("% completed"), "key update does not invent progress");
+assert(siteSymbol("Construction of Protection Wall", "Infrastructure") === "infrastructure", "wall is infrastructure");
+assert(siteSymbol("Provision and Installation of Containerized Cold Storage Unit", "Infrastructure") === "livelihood", "cold storage is livelihood");
+assert(siteSymbol("Construction of 2 Greenhouses (210 sqm)", "Infrastructure") === "livelihood", "greenhouse is livelihood");
+assert(siteSymbol("Construction of Building and Provision of Solar Power for Apple Jam Process Center", "Renewable Energy") === "livelihood", "processing centre is livelihood");
+assert(siteSymbol("Mahmodia Primary School", "Solar Energy") === "solar", "school solar is solar");
 
 await saveMapTag({ name: "Yousuf Khail", lat: 32.9, lng: 68.6, projectId: "JICA-ALCC", note: "Water site", createdBy: "STF-11" });
 const tagged = await listMapTags();

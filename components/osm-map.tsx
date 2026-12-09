@@ -12,8 +12,19 @@ export type MapPin = {
   lines: string[];
   color: string;
   kind: "project" | "tag" | "site";
+  symbol?: "infrastructure" | "livelihood" | "solar";
   href?: string;
 };
+
+function siteGlyph(symbol: "infrastructure" | "livelihood" | "solar"): string {
+  if (symbol === "solar") {
+    return `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#d97706"/><g stroke="#d97706" stroke-width="2" stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></g></svg>`;
+  }
+  if (symbol === "livelihood") {
+    return `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0f7b4c" d="M12 21c-4 0-7-2-7-5 3 0 5-2 7-6 2 4 4 6 7 6 0 3-3 5-7 5z"/><path stroke="#0f7b4c" stroke-width="2" stroke-linecap="round" d="M12 10V3"/><path fill="#0468b1" d="M4 14h16v2H4zM6 16h4v3H6zm8 0h4v3h-4z"/></svg>`;
+  }
+  return `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#003865" d="M3 19h18v2H3zM4 15h3v4H4zm6.5 0h3v4h-3zm6.5 0h3v4h-3zM2 9h20v4H2zM7 5h3v4H7zm7 0h3v4h-3z"/></svg>`;
+}
 
 function popupHtml(pin: MapPin): string {
   const escape = (value: string) =>
@@ -87,7 +98,9 @@ export function OsmMap({
       for (const pin of pins) {
         const icon = leaflet.divIcon({
           className: "gardez-pin",
-          html: `<span style="display:flex;align-items:center;justify-content:center;width:36px;height:36px"><span style="display:block;width:${pin.kind === "project" ? 18 : 12}px;height:${pin.kind === "project" ? 18 : 12}px;border-radius:${pin.kind === "project" ? "50%" : "2px"};background:${pin.color};border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5)"></span></span>`,
+          html: pin.kind === "site" && pin.symbol
+            ? `<span style="display:flex;align-items:center;justify-content:center;width:36px;height:36px;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.45)">${siteGlyph(pin.symbol)}</span>`
+            : `<span style="display:flex;align-items:center;justify-content:center;width:36px;height:36px"><span style="display:block;width:${pin.kind === "project" ? 18 : 12}px;height:${pin.kind === "project" ? 18 : 12}px;border-radius:${pin.kind === "project" ? "50%" : "2px"};background:${pin.color};border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5)"></span></span>`,
           iconSize: [36, 36],
           iconAnchor: [18, 18],
         });

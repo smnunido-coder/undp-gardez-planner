@@ -9,6 +9,7 @@ import { fieldClass } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { deleteMapTagAction, saveMapTagAction } from "@/lib/actions";
 import { PROVINCE_SHAPES } from "@/lib/geo/southeast";
+import { siteSymbol } from "@/lib/tracker";
 import { progressPercent, statusClass, statusColor } from "@/lib/labels";
 import type { FieldUpdate, MapTag, Project, Site } from "@/lib/types";
 
@@ -136,9 +137,20 @@ export function ProjectMap({
         lng: site.lng,
         title: site.activity,
         detail: [site.district, site.province].filter(Boolean).join(", "),
-        lines: [site.villages, site.status, site.progress ? `${site.progress} complete` : "Progress not entered", site.latestUpdate].filter(Boolean),
+        lines: [
+          siteSymbol(site.activity, site.sector) === "livelihood"
+            ? "Livelihood"
+            : siteSymbol(site.activity, site.sector) === "solar"
+              ? "Solar energy"
+              : "Infrastructure",
+          site.villages,
+          site.status,
+          site.progress ? `${site.progress} complete` : "Progress not entered",
+          site.latestUpdate,
+        ].filter(Boolean),
         color: statusColor(site.status),
         kind: "site",
+        symbol: siteSymbol(site.activity, site.sector),
         href: `/sites/${site.id}`,
       });
     }
@@ -225,9 +237,9 @@ export function ProjectMap({
             />
           </div>
           <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-border bg-white/90 px-3 py-2 text-xs text-muted-foreground">
-            <Legend color="#0468b1" label="Ongoing" />
-            <Legend color="#5b8eb8" label="Planned" />
-            <Legend color="#8aa0b3" label="Procurement" />
+            <span className="inline-flex items-center gap-1.5"><InfraMark /> Infrastructure</span>
+            <span className="inline-flex items-center gap-1.5"><LivelihoodMark /> Livelihood</span>
+            <span className="inline-flex items-center gap-1.5"><SolarMark /> Solar energy</span>
             <Legend color="#b45309" label="Tagged place" />
           </div>
           {draft ? (
@@ -339,6 +351,34 @@ function TagOverlay({
         </form>
       ) : null}
     </aside>
+  );
+}
+
+function InfraMark() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#003865" d="M3 19h18v2H3zM4 15h3v4H4zm6.5 0h3v4h-3zm6.5 0h3v4h-3zM2 9h20v4H2zM7 5h3v4H7zm7 0h3v4h-3z" />
+    </svg>
+  );
+}
+
+function LivelihoodMark() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="#0f7b4c" d="M12 21c-4 0-7-2-7-5 3 0 5-2 7-6 2 4 4 6 7 6 0 3-3 5-7 5z" />
+      <path stroke="#0f7b4c" strokeWidth="2" strokeLinecap="round" d="M12 10V3" />
+    </svg>
+  );
+}
+
+function SolarMark() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" fill="#d97706" />
+      <g stroke="#d97706" strokeWidth="2" strokeLinecap="round">
+        <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" />
+      </g>
+    </svg>
   );
 }
 

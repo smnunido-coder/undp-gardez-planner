@@ -7,6 +7,7 @@ import { PROJECTS } from "@/data/seed/projects";
 import { STAFF } from "@/data/seed/staff";
 import { WORKPLANS } from "@/data/seed/workplans";
 import { PASSWORD_RESETS } from "@/data/seed/password-resets";
+import { EXTRA_PROGRAMMES, TRACKER_ROWS, prepareTrackerRows, programmeStatements, siteUpsertStatements } from "@/lib/tracker";
 import { DEFAULT_WORK_DAYS, parseWindow } from "@/lib/dates";
 import { loginKey } from "@/lib/names";
 import { hashPassword, verifyPassword } from "@/lib/passwords";
@@ -124,6 +125,78 @@ const SCHEMA = [
     created_at TEXT NOT NULL
   )`,
   `CREATE INDEX IF NOT EXISTS idx_mission_photos_mission ON mission_photos(mission_id)`,
+  `CREATE TABLE IF NOT EXISTS programmes (
+    name TEXT PRIMARY KEY,
+    donor TEXT NOT NULL DEFAULT '',
+    note TEXT NOT NULL DEFAULT '',
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS sites (
+    id TEXT PRIMARY KEY,
+    activity TEXT NOT NULL,
+    sector TEXT NOT NULL DEFAULT '',
+    programme TEXT NOT NULL DEFAULT '',
+    donor TEXT NOT NULL DEFAULT '',
+    partner TEXT NOT NULL DEFAULT '',
+    contract_ref TEXT NOT NULL DEFAULT '',
+    province TEXT NOT NULL DEFAULT '',
+    district TEXT NOT NULL DEFAULT '',
+    villages TEXT NOT NULL DEFAULT '',
+    units TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT '',
+    stage TEXT NOT NULL DEFAULT '',
+    start_date TEXT,
+    end_date TEXT,
+    progress TEXT NOT NULL DEFAULT '',
+    budget TEXT NOT NULL DEFAULT '',
+    latest_update TEXT NOT NULL DEFAULT '',
+    update_date TEXT,
+    next_step TEXT NOT NULL DEFAULT '',
+    risk TEXT NOT NULL DEFAULT '',
+    rag TEXT NOT NULL DEFAULT '',
+    focal TEXT NOT NULL DEFAULT '',
+    data_note TEXT NOT NULL DEFAULT '',
+    project_id TEXT,
+    lat REAL,
+    lng REAL,
+    active INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS site_updates (
+    id TEXT PRIMARY KEY,
+    site_id TEXT NOT NULL,
+    progress TEXT NOT NULL DEFAULT '',
+    latest_update TEXT NOT NULL DEFAULT '',
+    next_step TEXT NOT NULL DEFAULT '',
+    risk TEXT NOT NULL DEFAULT '',
+    rag TEXT NOT NULL DEFAULT '',
+    stage TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT '',
+    author_id TEXT,
+    source TEXT NOT NULL DEFAULT 'form',
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS site_photos (
+    id TEXT PRIMARY KEY,
+    site_id TEXT NOT NULL,
+    update_id TEXT,
+    name TEXT NOT NULL,
+    mime TEXT NOT NULL,
+    bytes BLOB NOT NULL,
+    caption TEXT NOT NULL DEFAULT '',
+    created_by TEXT,
+    created_at TEXT NOT NULL
+  )`,
+  `CREATE TABLE IF NOT EXISTS mission_sites (
+    mission_id TEXT NOT NULL,
+    site_id TEXT NOT NULL,
+    PRIMARY KEY (mission_id, site_id)
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_sites_programme ON sites(programme)`,
+  `CREATE INDEX IF NOT EXISTS idx_sites_province ON sites(province)`,
+  `CREATE INDEX IF NOT EXISTS idx_site_updates_site ON site_updates(site_id)`,
   `CREATE TABLE IF NOT EXISTS map_tags (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL,
@@ -313,6 +386,25 @@ async function init() {
     await runBatch(client, seedStatements());
   }
   await ensurePasswords(client);
+  await ensureTracker(client);
+}
+
+async function ensureTracker(client: Client) {
+  const now = new Date().toISOString();
+  const programmes = [
+    ...EXTRA_PROGRAMMES.map((item) => ({ name: item.name, donor: item.donor, note: item.note })),
+    ...[...new Set(TRACKER_ROWS.map((row) => row["Project/Programme"].trim()).filter(Boolean))].map((name) => ({
+      name,
+      donor: "",
+      note: "",
+    })),
+  ];
+  await runBatch(client, programmeStatements(programmes, now));
+  const count = await client.execute("SELECT COUNT(*) AS n FROM sites");
+  if (Number(count.rows[0]?.n ?? 0) > 0) return;
+  const projects = await client.execute("SELECT id, ref FROM projects");
+  const refs = projects.rows.map((row) => ({ id: String(row.id), ref: String(row.ref ?? "") }));
+  await runBatch(client, siteUpsertStatements(prepareTrackerRows(TRACKER_ROWS, refs), now));
 }
 
 async function addColumn(client: Client, sql: string) {

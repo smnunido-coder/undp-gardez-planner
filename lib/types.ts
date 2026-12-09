@@ -41,6 +41,60 @@ export type MapTag = {
   createdByName: string;
 };
 
+export type Site = {
+  id: string;
+  activity: string;
+  sector: string;
+  programme: string;
+  donor: string;
+  partner: string;
+  contractRef: string;
+  province: string;
+  district: string;
+  villages: string;
+  units: string;
+  status: string;
+  stage: string;
+  startDate: string | null;
+  endDate: string | null;
+  progress: string;
+  budget: string;
+  latestUpdate: string;
+  updateDate: string | null;
+  nextStep: string;
+  risk: string;
+  rag: string;
+  focal: string;
+  dataNote: string;
+  projectId: string | null;
+  lat: number;
+  lng: number;
+  active: boolean;
+};
+
+export type SiteUpdate = {
+  id: string;
+  siteId: string;
+  progress: string;
+  latestUpdate: string;
+  nextStep: string;
+  risk: string;
+  rag: string;
+  stage: string;
+  status: string;
+  authorId: string | null;
+  authorName: string;
+  source: string;
+  createdAt: string;
+};
+
+export type Programme = {
+  name: string;
+  donor: string;
+  note: string;
+  active: boolean;
+};
+
 export type Project = {
   id: string;
   name: string;
@@ -92,6 +146,7 @@ export type Mission = {
   createdBy: string | null;
   projectIds: string[];
   staffIds: string[];
+  siteIds: string[];
 };
 
 export type FieldUpdate = {

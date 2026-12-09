@@ -60,6 +60,8 @@ SQLite on the Vercel filesystem does not keep writes. Production uses [Turso](ht
 - **Dashboard.** Staff × day grid for the selected week, filters (week, staff, project, programme, province), staff-day counts, who is in the field today (site visit, monitoring, or travel), earlier weeks, CSV and Excel export.
 - **My week.** For each working day, tick one or more projects, and optionally set province, district, activity (site visit, monitoring, meeting, office work, travel), and a note. Each day saves on its own. Current and upcoming weeks can be edited. An admin can file any colleague's week, including past weeks.
 - **Projects.** The 24 seeded projects, with programme, partner, provinces, status, dates, budget, and progress.
+- **Sites.** The 179 SER tracker activities, linked to a parent project when the contract number matches. Staff record progress, the latest update, the next step, risk, RAG, contract stage, and a photo. Each save keeps the previous update.
+- **Summary.** Counts by status, programme, sector, province and district, plus a Key updates note for senior management that can be copied.
 - **Map.** An OpenStreetMap of the South-East that zooms from province to village. Project pins open the project record. Anyone signed in can tag a place and link it to a project.
 - **Missions.** Log of trips. Anyone signed in can add or edit dates, location, projects, travellers, purpose, status, and whether the BTOR is done. Open a mission, enter the report, and add photos. Download Word fills the UNDP field-visit template.
 - **Workplans.** Partner activities as a month-by-month bar chart.

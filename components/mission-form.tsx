@@ -1,6 +1,8 @@
 import { saveMissionAction, deleteMissionAction } from "@/lib/actions";
 import { MISSION_STATUSES, PROVINCES, groupByProgramme } from "@/lib/labels";
 import type { Mission, Project, Staff } from "@/lib/types";
+
+type SiteOption = { id: string; activity: string; district: string; province: string };
 import { Button } from "@/components/ui/button";
 import { fieldClass } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -9,10 +11,12 @@ export function MissionForm({
   mission,
   projects,
   staff,
+  sites = [],
 }: {
   mission?: Mission;
   projects: Project[];
   staff: Staff[];
+  sites?: SiteOption[];
 }) {
   const selectedProjects = new Set(mission?.projectIds ?? []);
   const selectedStaff = new Set(mission?.staffIds ?? []);
@@ -102,6 +106,17 @@ export function MissionForm({
           ))}
         </div>
       </fieldset>
+      <label className="block text-sm">
+        <span className="mb-1 block font-medium">Sites visited</span>
+        <span className="mb-1 block text-xs text-muted-foreground">Hold Ctrl or Command to choose more than one. Saving the back-to-office report updates these sites.</span>
+        <select className={`${fieldClass} h-36`} name="site" multiple defaultValue={mission?.siteIds ?? []}>
+          {sites.map((site) => (
+            <option key={site.id} value={site.id}>
+              {site.id} · {site.activity} · {site.district}, {site.province}
+            </option>
+          ))}
+        </select>
+      </label>
       <label className="block text-sm">
         <span className="mb-1 block font-medium">Purpose</span>
         <Textarea name="purpose" required maxLength={2000} defaultValue={mission?.purpose ?? ""} />

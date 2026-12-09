@@ -3,6 +3,7 @@ import { Banner } from "@/components/banner";
 import { ProjectMap, type MapProject } from "@/components/project-map";
 import { getCurrentUser } from "@/lib/auth";
 import { listFieldUpdates, listMapTags, listProjects } from "@/lib/queries";
+import { listSites } from "@/lib/site-queries";
 import { one } from "@/lib/utils";
 
 export const metadata = { title: "Map" };
@@ -26,7 +27,7 @@ async function Map({
 }) {
   const params = await searchParams;
   const user = await getCurrentUser();
-  const [projects, updates, tags] = await Promise.all([listProjects(), listFieldUpdates(), listMapTags()]);
+  const [projects, updates, tags, sites] = await Promise.all([listProjects(), listFieldUpdates(), listMapTags(), listSites()]);
   const mapped: MapProject[] = projects.map((project) => ({
     ...project,
     updates: updates[project.id] ?? [],
@@ -43,7 +44,7 @@ async function Map({
         </p>
       </div>
       <Banner notice={one(params.notice)} error={one(params.error)} />
-      <ProjectMap projects={mapped} tags={tags} user={{ id: user.id, isAdmin: user.isAdmin }} initialId={initialId} />
+      <ProjectMap projects={mapped} tags={tags} sites={sites} user={{ id: user.id, isAdmin: user.isAdmin }} initialId={initialId} />
     </div>
   );
 }

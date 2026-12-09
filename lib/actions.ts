@@ -7,7 +7,9 @@ import { checkSignIn } from "@/lib/sign-in";
 import { connection } from "next/server";
 import { AFGHAN_WEEK, canEditWeek, kabulToday, normalizeWorkDays, weekDates, weekStartFor } from "@/lib/dates";
 import { ACTIVITIES, MISSION_STATUSES, PROVINCES } from "@/lib/labels";
+import { sitePoint } from "@/lib/districts";
 import { loginKey } from "@/lib/names";
+import { saveNewSite, saveProgramme } from "@/lib/site-queries";
 import {
   countActiveAdmins,
   deleteBtor,
@@ -262,9 +264,61 @@ export async function saveMissionAction(formData: FormData) {
     createdBy: previous?.createdBy ?? user.id,
     projectIds: formData.getAll("missionProject").map(String).filter((value) => projectIds.has(value)),
     staffIds: formData.getAll("traveller").map(String).filter((value) => staffIds.has(value)),
+    siteIds: formData.getAll("site").map((value) => cleanLine(value, 40)).filter(Boolean),
     isNew,
   });
   redirect(`/missions/${id}?notice=mission`);
+}
+
+export async function saveProgrammeAction(formData: FormData) {
+  await getCurrentUser();
+  const name = cleanLine(formData.get("name"), 80);
+  if (!name) fail("/sites/new", "name");
+  await saveProgramme({ name, donor: cleanLine(formData.get("donor"), 80), note: cleanLine(formData.get("note"), 200) });
+  notice("/sites/new", "programme");
+}
+
+export async function saveSiteAction(formData: FormData) {
+  const user = await getCurrentUser();
+  const activity = cleanLine(formData.get("activity"), 200);
+  const programme = cleanLine(formData.get("programme"), 80);
+  const province = cleanLine(formData.get("province"), 40);
+  const district = cleanLine(formData.get("district"), 80);
+  if (!activity || !programme) fail("/sites/new", "project");
+  const point = sitePoint(province, district, 0);
+  const id = `SER-N-${crypto.randomUUID().slice(0, 6)}`;
+  await saveNewSite({
+    id,
+    activity,
+    sector: cleanLine(formData.get("sector"), 80),
+    programme,
+    donor: cleanLine(formData.get("donor"), 80),
+    partner: cleanLine(formData.get("partner"), 80),
+    contractRef: cleanLine(formData.get("contractRef"), 80),
+    province,
+    district,
+    villages: cleanLine(formData.get("villages"), 200),
+    units: "",
+    status: cleanLine(formData.get("status"), 80) || "Planned",
+    stage: cleanLine(formData.get("stage"), 40),
+    startDate: null,
+    endDate: null,
+    progress: "",
+    budget: "",
+    latestUpdate: "",
+    updateDate: null,
+    nextStep: "",
+    risk: "",
+    rag: "",
+    focal: cleanLine(formData.get("focal"), 80),
+    dataNote: "",
+    projectId: null,
+    lat: point.lat,
+    lng: point.lng,
+    active: true,
+    authorId: user.id,
+  });
+  redirect(`/sites/${id}?notice=site`);
 }
 
 export async function saveMapTagAction(formData: FormData) {

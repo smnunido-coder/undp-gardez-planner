@@ -6,6 +6,7 @@ import { MissionForm } from "@/components/mission-form";
 import { formatDate } from "@/lib/dates";
 import { byLastName } from "@/lib/names";
 import { getMission, latestBtorsByProject, listProjects, listStaff } from "@/lib/queries";
+import { listSites } from "@/lib/site-queries";
 import { one } from "@/lib/utils";
 
 export const metadata = { title: "Mission" };
@@ -33,11 +34,12 @@ async function Editor({
 }) {
   const { id } = await params;
   const query = await searchParams;
-  const [mission, staff, projects, latest] = await Promise.all([
+  const [mission, staff, projects, latest, sites] = await Promise.all([
     getMission(id),
     listStaff(),
     listProjects(),
     latestBtorsByProject(),
+    listSites(),
   ]);
   if (!mission) notFound();
   const projectById = new Map(projects.map((project) => [project.id, project.shortName]));
@@ -74,7 +76,12 @@ async function Editor({
           </ul>
         )}
       </section>
-      <MissionForm mission={mission} staff={byLastName(staff)} projects={projects} />
+      <MissionForm
+        mission={mission}
+        staff={byLastName(staff)}
+        projects={projects}
+        sites={sites.map((site) => ({ id: site.id, activity: site.activity, district: site.district, province: site.province }))}
+      />
     </div>
   );
 }

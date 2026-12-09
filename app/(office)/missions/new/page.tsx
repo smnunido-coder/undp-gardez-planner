@@ -3,6 +3,7 @@ import { Banner } from "@/components/banner";
 import { MissionForm } from "@/components/mission-form";
 import { byLastName } from "@/lib/names";
 import { listProjects, listStaff } from "@/lib/queries";
+import { listSites } from "@/lib/site-queries";
 import { one } from "@/lib/utils";
 
 export const metadata = { title: "Add mission" };
@@ -25,12 +26,16 @@ async function NewMission({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const [staff, projects] = await Promise.all([listStaff(), listProjects()]);
+  const [staff, projects, sites] = await Promise.all([listStaff(), listProjects(), listSites()]);
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <h1 className="text-2xl font-semibold text-navy">Add a mission</h1>
       <Banner error={one(params.error)} />
-      <MissionForm staff={byLastName(staff)} projects={projects} />
+      <MissionForm
+        staff={byLastName(staff)}
+        projects={projects}
+        sites={sites.map((site) => ({ id: site.id, activity: site.activity, district: site.district, province: site.province }))}
+      />
     </div>
   );
 }

@@ -11,14 +11,16 @@ export type MapPin = {
   detail: string;
   lines: string[];
   color: string;
-  kind: "project" | "tag";
+  kind: "project" | "tag" | "site";
+  href?: string;
 };
 
 function popupHtml(pin: MapPin): string {
   const escape = (value: string) =>
     value.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character] ?? character);
   const body = pin.lines.map((line) => `<p style="margin:4px 0">${escape(line)}</p>`).join("");
-  return `<div style="font:14px/1.4 sans-serif;color:#1c2834"><strong>${escape(pin.title)}</strong>${pin.detail ? `<div style="color:#5c6b7a">${escape(pin.detail)}</div>` : ""}${body}</div>`;
+  const link = pin.href ? `<p style="margin:6px 0 0"><a href="${escape(pin.href)}">Open this site</a></p>` : "";
+  return `<div style="font:14px/1.4 sans-serif;color:#1c2834"><strong>${escape(pin.title)}</strong>${pin.detail ? `<div style="color:#5c6b7a">${escape(pin.detail)}</div>` : ""}${body}${link}</div>`;
 }
 
 export function OsmMap({
@@ -85,7 +87,7 @@ export function OsmMap({
       for (const pin of pins) {
         const icon = leaflet.divIcon({
           className: "gardez-pin",
-          html: `<span style="display:flex;align-items:center;justify-content:center;width:36px;height:36px"><span style="display:block;width:${pin.kind === "tag" ? 16 : 18}px;height:${pin.kind === "tag" ? 16 : 18}px;border-radius:${pin.kind === "tag" ? "2px" : "50%"};background:${pin.color};border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5)"></span></span>`,
+          html: `<span style="display:flex;align-items:center;justify-content:center;width:36px;height:36px"><span style="display:block;width:${pin.kind === "project" ? 18 : 12}px;height:${pin.kind === "project" ? 18 : 12}px;border-radius:${pin.kind === "project" ? "50%" : "2px"};background:${pin.color};border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.5)"></span></span>`,
           iconSize: [36, 36],
           iconAnchor: [18, 18],
         });
@@ -94,7 +96,7 @@ export function OsmMap({
         marker.on("click", () => {
           marker.openPopup();
           if (pin.kind === "project") handlers.current.onProject(pin.id);
-          else handlers.current.onTag(pin.id);
+          else if (pin.kind === "tag") handlers.current.onTag(pin.id);
         });
         layers.push(marker);
       }

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { btorDocx, btorFileName } from "@/lib/btor-doc";
 import { getMission, listBtorPhotos, replaceBtorPhotos, saveBtor } from "@/lib/queries";
+import { applyReportToSites } from "@/lib/site-queries";
 import type { BtorReport } from "@/lib/types";
 
 const MAX_PHOTOS = 8;
@@ -57,6 +58,18 @@ export async function POST(request: Request) {
 
   await saveBtor(report, user.id);
   await replaceBtorPhotos(missionId, keepIds, added);
+  const fresh = await getMission(missionId);
+  const firstPhoto = added[0];
+  if (fresh?.siteIds.length) {
+    await applyReportToSites({
+      siteIds: fresh.siteIds,
+      findings: report.findings,
+      recommendations: report.recommendations,
+      challenges: report.challenges,
+      authorId: user.id,
+      photo: firstPhoto ? { name: firstPhoto.name, bytes: firstPhoto.bytes, caption: report.pictures } : null,
+    });
+  }
   if (form.get("intent") !== "download") return json({ redirect: `${page}?notice=btor` });
 
   const photos = await listBtorPhotos(missionId);

@@ -87,6 +87,7 @@ function mapMission(row: SqlRow): Mission {
     createdBy: row.created_by ? text(row.created_by) : null,
     projectIds: splitIds(row.project_ids),
     staffIds: splitIds(row.staff_ids),
+    siteIds: splitIds(row.site_ids),
   };
 }
 
@@ -107,7 +108,8 @@ function mapWorkplan(row: SqlRow): WorkplanItem {
 const MISSION_SELECT = `
   SELECT m.*,
     (SELECT group_concat(project_id) FROM mission_projects mp WHERE mp.mission_id = m.id) AS project_ids,
-    (SELECT group_concat(staff_id) FROM mission_staff ms WHERE ms.mission_id = m.id) AS staff_ids
+    (SELECT group_concat(staff_id) FROM mission_staff ms WHERE ms.mission_id = m.id) AS staff_ids,
+    (SELECT group_concat(site_id) FROM mission_sites mt WHERE mt.mission_id = m.id) AS site_ids
   FROM missions m
 `;
 
@@ -500,6 +502,7 @@ export async function saveMission(input: Mission & { isNew: boolean }): Promise<
       });
       await tx.execute({ sql: "DELETE FROM mission_projects WHERE mission_id = ?", args: [input.id] });
       await tx.execute({ sql: "DELETE FROM mission_staff WHERE mission_id = ?", args: [input.id] });
+      await tx.execute({ sql: "DELETE FROM mission_sites WHERE mission_id = ?", args: [input.id] });
     }
     for (const projectId of input.projectIds) {
       await tx.execute({
@@ -511,6 +514,12 @@ export async function saveMission(input: Mission & { isNew: boolean }): Promise<
       await tx.execute({
         sql: "INSERT OR IGNORE INTO mission_staff (mission_id, staff_id) VALUES (?, ?)",
         args: [input.id, staffId],
+      });
+    }
+    for (const siteId of input.siteIds) {
+      await tx.execute({
+        sql: "INSERT OR IGNORE INTO mission_sites (mission_id, site_id) VALUES (?, ?)",
+        args: [input.id, siteId],
       });
     }
   });
@@ -532,6 +541,7 @@ export async function deleteMission(id: string): Promise<void> {
   await transaction(async (tx) => {
     await tx.execute({ sql: "DELETE FROM mission_photos WHERE mission_id = ?", args: [id] });
     await tx.execute({ sql: "DELETE FROM mission_reports WHERE mission_id = ?", args: [id] });
+    await tx.execute({ sql: "DELETE FROM mission_sites WHERE mission_id = ?", args: [id] });
     await tx.execute({ sql: "DELETE FROM mission_projects WHERE mission_id = ?", args: [id] });
     await tx.execute({ sql: "DELETE FROM mission_staff WHERE mission_id = ?", args: [id] });
     await tx.execute({ sql: "DELETE FROM missions WHERE id = ?", args: [id] });

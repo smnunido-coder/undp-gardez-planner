@@ -13,6 +13,8 @@ const { listStaff, listProjects, listMissions, listWorkplans, listFieldUpdates, 
   "../lib/queries"
 );
 const { btorDocx } = await import("../lib/btor-doc");
+const { listSites } = await import("../lib/site-queries");
+const { keyUpdates } = await import("../lib/key-updates");
 const { verifyPassword } = await import("../lib/passwords");
 const { PROVINCE_SHAPES } = await import("../lib/geo/southeast");
 
@@ -155,6 +157,15 @@ assert(!packed.xml.includes("Cameras/photos were not encouraged"), "sample pictu
 assert(packed.xml.includes("Cameras were not encouraged"), "picture note");
 assert(packed.header.includes("United Nations Development"), "UNDP header");
 assert(packed.hasPhoto, "photo embedded");
+
+const trackerSites = await listSites();
+assert(trackerSites.length === 179, `sites ${trackerSites.length}`);
+assert(trackerSites.filter((site) => site.programme === "SESEHA").length === 120, "SESEHA sites");
+assert(trackerSites.every((site) => site.progress === "" && site.latestUpdate === ""), "empty progress imported empty");
+assert(trackerSites.find((site) => site.id === "SER-P-001")?.projectId === "REV2-INFRA-10", "site linked to contract project");
+const revive = keyUpdates(trackerSites).find((item) => item.programme === "REVIVE II");
+assert(revive?.text.startsWith("REVIVE II –"), "key update paragraph");
+assert(!revive?.text.includes("% completed"), "key update does not invent progress");
 
 await saveMapTag({ name: "Yousuf Khail", lat: 32.9, lng: 68.6, projectId: "JICA-ALCC", note: "Water site", createdBy: "STF-11" });
 const tagged = await listMapTags();

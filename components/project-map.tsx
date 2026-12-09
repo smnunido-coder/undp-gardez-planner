@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { deleteMapTagAction, saveMapTagAction } from "@/lib/actions";
 import { PROVINCE_SHAPES } from "@/lib/geo/southeast";
 import { progressPercent, statusClass, statusColor } from "@/lib/labels";
-import type { FieldUpdate, MapTag, Project } from "@/lib/types";
+import type { FieldUpdate, MapTag, Project, Site } from "@/lib/types";
 
 export type MapProject = Project & { updates: FieldUpdate[] };
 
@@ -42,24 +42,27 @@ function dateLabel(update: FieldUpdate): string {
 export function ProjectMap({
   projects,
   tags,
+  sites = [],
   user,
   initialId,
 }: {
   projects: MapProject[];
   tags: MapTag[];
+  sites?: Site[];
   user: { id: string; isAdmin: boolean };
   initialId?: string;
 }) {
   const [programme, setProgramme] = useState("");
   const [province, setProvince] = useState("");
+  const [siteStatus, setSiteStatus] = useState("");
   const [selectedId, setSelectedId] = useState(initialId ?? "");
   const [selectedTagId, setSelectedTagId] = useState("");
   const [tagging, setTagging] = useState(false);
   const [draft, setDraft] = useState<{ lat: number; lng: number } | null>(null);
 
   const programmes = useMemo(
-    () => [...new Set(projects.map((project) => project.programme))],
-    [projects],
+    () => [...new Set([...projects.map((project) => project.programme), ...sites.map((site) => site.programme)].filter(Boolean))],
+    [projects, sites],
   );
   const visible = useMemo(
     () =>
@@ -122,8 +125,25 @@ export function ProjectMap({
         kind: "tag",
       });
     }
+    for (const site of sites) {
+      if (!site.lat || !site.lng) continue;
+      if (programme && site.programme !== programme) continue;
+      if (province && site.province !== province) continue;
+      if (siteStatus && site.status !== siteStatus) continue;
+      placed.push({
+        id: site.id,
+        lat: site.lat,
+        lng: site.lng,
+        title: site.activity,
+        detail: [site.district, site.province].filter(Boolean).join(", "),
+        lines: [site.villages, site.status, site.progress ? `${site.progress} complete` : "Progress not entered", site.latestUpdate].filter(Boolean),
+        color: statusColor(site.status),
+        kind: "site",
+        href: `/sites/${site.id}`,
+      });
+    }
     return placed;
-  }, [visible, tags, projects, programme, province]);
+  }, [visible, tags, projects, sites, programme, province, siteStatus]);
 
   const focus = useMemo(() => {
     const center = province ? CENTROIDS.get(province) : undefined;
@@ -133,7 +153,7 @@ export function ProjectMap({
 
   return (
     <div className="space-y-3">
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid gap-2 sm:grid-cols-3">
         <select
           id="map-programme"
           name="programme"
@@ -158,6 +178,12 @@ export function ProjectMap({
           <option value="">All provinces</option>
           {PROVINCE_SHAPES.map((shape) => (
             <option key={shape.name}>{shape.name}</option>
+          ))}
+        </select>
+        <select className="h-11 rounded-md border border-input bg-white px-3 text-sm" value={siteStatus} aria-label="Site status" onChange={(event) => setSiteStatus(event.target.value)}>
+          <option value="">All site statuses</option>
+          {[...new Set(sites.map((site) => site.status).filter(Boolean))].map((status) => (
+            <option key={status}>{status}</option>
           ))}
         </select>
       </div>

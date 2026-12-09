@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">UNDP SE Missions</string>
+    <string name="title_activity_main">UNDP SE Missions</string>
+    <string name="package_name">org.undp.se.missions</string>
+    <string name="custom_url_scheme">org.undp.se.missions</string>
+</resources>

@@ -1,0 +1,10 @@
+{
+  "appId": "org.undp.se.missions",
+  "appName": "UNDP SE Missions",
+  "webDir": "www",
+  "server": {
+    "url": "https://candid-lily-808137.netlify.app",
+    "androidScheme": "https",
+    "cleartext": false
+  }
+}

@@ -217,6 +217,19 @@ export function ProjectMap({
         <Button type="button" variant="outline" onClick={() => setFull((current) => !current)}>
           {full ? "Exit full screen" : "Full screen"}
         </Button>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={() => {
+            if (!navigator.geolocation) return;
+            navigator.geolocation.getCurrentPosition((position) => {
+              setTagging(true);
+              setDraft({ lat: position.coords.latitude, lng: position.coords.longitude });
+            });
+          }}
+        >
+          My location
+        </Button>
         {tagging ? <p className="text-sm text-muted-foreground">Tap the map on the village or site.</p> : null}
       </div>
 

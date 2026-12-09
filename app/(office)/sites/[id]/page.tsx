@@ -124,7 +124,10 @@ async function SiteDetail({
           </label>
           <label className="block text-sm">
             <span className="mb-1 block font-medium">Photo</span>
-            <input type="file" name="photo" accept="image/*" className="text-sm" />
+            <span className="flex flex-col gap-2">
+              <span>Choose a photo<input type="file" name="photo" accept="image/*" className="mt-1 block text-sm" /></span>
+              <span>Take a photo<input type="file" name="photoCamera" accept="image/*" capture="environment" className="mt-1 block text-sm" /></span>
+            </span>
           </label>
           <label className="block text-sm">
             <span className="mb-1 block font-medium">Photo caption</span>

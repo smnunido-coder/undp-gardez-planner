@@ -7,6 +7,7 @@ export const NOTICES: Record<string, string> = {
   site: "Site saved.",
   programme: "Programme saved.",
   "site-updated": "Update saved. It is on the site history.",
+  pending: "Saved on this phone. It will send when the connection returns.",
   "tag-deleted": "Tag removed from the map.",
   week: "Work week saved. New plans use these days.",
   staff: "Staff list saved.",

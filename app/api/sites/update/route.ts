@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   const id = textOf(form.get("id")).slice(0, 40);
   const site = id ? await getSite(id) : undefined;
   if (!site) return NextResponse.redirect(new URL("/sites", request.url), 303);
-  const file = form.get("photo");
+  const file = [form.get("photo"), form.get("photoCamera")].find((entry) => entry instanceof File && entry.size > 0);
   let photo: { name: string; bytes: Uint8Array; caption: string } | null = null;
   if (file instanceof File && file.size > 0) {
     if (!file.type.startsWith("image/") || file.size > 2_000_000) {

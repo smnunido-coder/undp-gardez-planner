@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { fieldClass } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { enqueueForm } from "@/lib/offline-queue";
 import type { BtorReport } from "@/lib/types";
 
 const MAX_PHOTOS = 8;
@@ -53,9 +54,12 @@ export function BtorForm({
     try {
       const body = new FormData(formElement);
       body.set("intent", intent);
-      const picked = formElement.elements.namedItem("photos");
       body.delete("photos");
-      const files = picked instanceof HTMLInputElement && picked.files ? Array.from(picked.files) : [];
+      body.delete("camera");
+      const files: File[] = [];
+      for (const element of formElement.elements) {
+        if (element instanceof HTMLInputElement && element.type === "file" && element.files) files.push(...element.files);
+      }
       const kept = body.getAll("keepPhoto").length;
       if (kept + files.length > MAX_PHOTOS) {
         setMessage(`Add up to ${MAX_PHOTOS} photos.`);
@@ -68,7 +72,19 @@ export function BtorForm({
         }
         body.append("photos", await shrink(file), file.name.replace(/\.\w+$/, "") + ".jpg");
       }
-      const response = await fetch("/api/btor", { method: "POST", body });
+      if (!navigator.onLine) {
+        await enqueueForm("/api/btor", body);
+        window.location.href = `/missions/${report.missionId}/btor?notice=pending`;
+        return;
+      }
+      let response: Response;
+      try {
+        response = await fetch("/api/btor", { method: "POST", body });
+      } catch {
+        await enqueueForm("/api/btor", body);
+        window.location.href = `/missions/${report.missionId}/btor?notice=pending`;
+        return;
+      }
       const type = response.headers.get("content-type") ?? "";
       if (type.includes("application/json")) {
         const data = (await response.json()) as { redirect?: string; message?: string };
@@ -136,7 +152,8 @@ export function BtorForm({
             ))}
           </ul>
         ) : null}
-        <input name="photos" type="file" accept="image/*" multiple capture="environment" className="block w-full text-sm" />
+        <span className="block text-sm">Choose photos<input name="photos" type="file" accept="image/*" multiple className="mt-1 block w-full text-sm" /></span>
+        <span className="block text-sm">Take a photo<input name="camera" type="file" accept="image/*" capture="environment" className="mt-1 block w-full text-sm" /></span>
       </div>
       <div className="flex flex-wrap gap-2">
         <Button type="button" size="lg" disabled={busy !== ""} onClick={() => submit("save")}>

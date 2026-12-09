@@ -79,3 +79,19 @@ If two active staff share a last name, sign-in shows a list of full names.
 - “In the field today” means the activity is a site visit, monitoring, or travel.
 - A project staff-day is one person including that project on one day. A province staff-day is one person on one day, using the province they set (or, if they left it blank, a province on the chosen project).
 - The 25 November 2026 Ghazni EWSSO visit is pre-filled on Samoon’s week from the mission log. Other staff weeks start empty.
+
+## Android app
+
+The phone app is a small signed wrapper. It opens the live site, so a website update reaches phones without a new APK. The same site can be installed from Chrome.
+
+- App name: UNDP SE Missions
+- Version: 1.0.0
+- Android 8 and newer
+- Download page: [/download](https://candid-lily-808137.netlify.app/download)
+- APK: [undp-se-missions.apk](https://candid-lily-808137.netlify.app/download/undp-se-missions.apk)
+
+On the phone: open the download page, save the APK, allow install from the browser or Files if Android asks, tap Install, then sign in. The sign-in lasts 60 days. The camera, photo library, and location are asked only when a photo or “My location” is used.
+
+Offline, the app shell and the Sites list stay available. A site update or BTOR saved with no connection waits on the phone and shows “pending sync”, then sends when the connection returns.
+
+The release keystore is not in this repository. Keep `undp-se-missions.keystore` and sign every later build with that same key, or Android will not install the update over the old app. The project is in `android-app/`. Set `UNDP_KEYSTORE`, `UNDP_STORE_PASS`, `UNDP_KEY_ALIAS`, and `UNDP_KEY_PASS`, then from `android-app/android` run `./gradlew assembleRelease`.

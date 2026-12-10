@@ -9,11 +9,11 @@ import { fieldClass } from "@/components/ui/input";
 import { getCurrentUser } from "@/lib/auth";
 import { addDays, formatDate, formatDayShort, formatWeekRange, kabulToday, weekDates, weekStartFor } from "@/lib/dates";
 import { hrefWith, matchingDays, visibleStaff, type WeekFilters } from "@/lib/filters";
-import { chipClass, statusClass } from "@/lib/labels";
+import { chipClass } from "@/lib/labels";
+import type { Mission } from "@/lib/types";
 import { missionsOnDay, withMissionDays } from "@/lib/mission-week";
 import { byLastName } from "@/lib/names";
 import { getWorkDays, listMissions, listProjects, listStaff } from "@/lib/queries";
-import type { Mission } from "@/lib/types";
 import { one } from "@/lib/utils";
 import { connection } from "next/server";
 
@@ -205,9 +205,12 @@ async function Dashboard({
                   {day.projects.map((project) => project.shortName).join(", ") || "No project"}
                 </span>
                 {missionsOnDay(missions, day.staffId, today).map((mission) => (
-                  <Link key={mission.id} href={`/missions/${mission.id}`} className="mt-0.5 block font-medium text-primary hover:underline">
-                    {mission.title}
-                  </Link>
+                  <span key={mission.id} className="mt-0.5 flex flex-wrap items-center gap-2">
+                    <Link href={`/missions/${mission.id}`} className="font-medium text-primary hover:underline">
+                      {mission.title}
+                    </Link>
+                    <MissionSign status={mission.status} />
+                  </span>
                 ))}
               </li>
             ))}
@@ -223,7 +226,7 @@ async function Dashboard({
                     {mission.title}
                   </Link>
                   {mission.location ? <span className="text-muted-foreground"> · {mission.location}</span> : null}
-                  <Badge className={`ml-2 ${statusClass(mission.status)}`}>{mission.status}</Badge>
+                  <MissionSign status={mission.status} />
                 </li>
               ))}
             </ul>
@@ -259,7 +262,7 @@ async function Dashboard({
                     const entry = byStaffDay.get(`${person.id}:${day}`);
                     const dayMissions = missionsOnDay(missions, person.id, day);
                     return (
-                      <td key={day} className={`min-w-36 border-b border-border p-1.5 align-top ${day === today ? "bg-sky-50/70" : ""}`}>
+                      <td key={day} className={`min-w-36 border-b border-border p-1.5 align-top ${cellTone(dayMissions, day === today)}`}>
                         {entry && entry.projects.length > 0 ? (
                           <div className="flex flex-wrap gap-1">
                             {entry.projects.map((project) => (
@@ -280,9 +283,12 @@ async function Dashboard({
                           <p className="mt-1 text-[11px] text-muted-foreground">{[entry.province, entry.location].filter(Boolean).join(" · ")}</p>
                         ) : null}
                         {dayMissions.map((mission) => (
-                          <Link key={mission.id} href={`/missions/${mission.id}`} className="mt-1 block text-[11px] font-medium text-primary">
-                            {mission.title}
-                          </Link>
+                          <span key={mission.id} className="mt-1 block">
+                            <Link href={`/missions/${mission.id}`} className="text-[11px] font-medium text-primary">
+                              {mission.title}
+                            </Link>
+                            <MissionSign status={mission.status} />
+                          </span>
                         ))}
                       </td>
                     );
@@ -292,6 +298,11 @@ async function Dashboard({
             </tbody>
           </table>
         </div>
+        <p className="flex flex-wrap gap-3 border-t border-border px-3 py-2 text-xs text-muted-foreground">
+          <span className="inline-flex items-center gap-1"><span className="size-2.5 rounded-sm bg-amber-200" /> Planned</span>
+          <span className="inline-flex items-center gap-1"><span className="size-2.5 rounded-sm bg-sky-200" /> Ongoing</span>
+          <span className="inline-flex items-center gap-1"><span className="size-2.5 rounded-sm bg-emerald-200" /> Completed</span>
+        </p>
         {rows.length === 0 ? <p className="p-4 text-sm text-muted-foreground">No missions match these filters.</p> : null}
       </Card>
 
@@ -338,6 +349,25 @@ async function Dashboard({
       <Banner notice={one(params.notice)} error={one(params.error)} />
     </div>
   );
+}
+
+function missionTone(status: string): string {
+  const value = status.toLowerCase();
+  if (value.includes("complete")) return "bg-emerald-100 text-emerald-950";
+  if (value.includes("planned")) return "bg-amber-100 text-amber-950";
+  return "bg-sky-100 text-sky-950";
+}
+
+function cellTone(missions: Mission[], isToday: boolean): string {
+  const statuses = missions.map((mission) => mission.status.toLowerCase());
+  if (statuses.some((status) => status.includes("planned"))) return "bg-amber-50";
+  if (statuses.length > 0 && statuses.every((status) => status.includes("complete"))) return "bg-emerald-50";
+  if (isToday) return "bg-sky-50/70";
+  return "";
+}
+
+function MissionSign({ status }: { status: string }) {
+  return <Badge className={`mt-0.5 ${missionTone(status)}`}>{status}</Badge>;
 }
 
 function Metric({ label, value }: { label: string; value: string }) {

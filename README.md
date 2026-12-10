@@ -57,7 +57,7 @@ SQLite on the Vercel filesystem does not keep writes. Production uses [Turso](ht
 
 ## What staff can do
 
-- **Dashboard.** Missions on today, missions still to come, and finished missions, with place, travellers, projects, and whether the BTOR is done.
+- **Dashboard.** Everyone’s week, Saturday to Thursday. A day shows the mission that person is on: place, projects, and a link to the mission.
 - **Missions.** Log of trips. Anyone signed in can add or edit dates, location, projects, travellers, purpose, status, and whether the BTOR is done. Open a mission, enter the report, and add photos. Download Word fills the UNDP field-visit template.
 - **Projects.** The 24 seeded projects, with programme, partner, provinces, status, dates, budget, and progress.
 - **Sites.** The 179 SER tracker activities, linked to a parent project when the contract number matches. Staff record progress, the latest update, the next step, risk, RAG, contract stage, and a photo. Each save keeps the previous update.
@@ -75,7 +75,7 @@ If two active staff share a last name, sign-in shows a list of full names.
 - English UI, UNDP blue (`#0468b1` / `#003865`), system fonts, server-rendered pages, and no chart or map-tile library, so the pages stay small on a slow connection.
 - Project pins sit on the province, because the office list records provinces. A tag is a point someone places by tapping the map.
 - One SQLite schema for laptop and Turso. Dates use the Asia/Kabul calendar.
-- The dashboard lists missions whose dates include today, then missions still to come, then finished missions.
+- The dashboard is a staff-by-day week. A cell is filled from a mission that covers that person and that day.
 - A project staff-day is one person including that project on one day. A province staff-day is one person on one day, using the province they set (or, if they left it blank, a province on the chosen project).
 - The 25 November 2026 Ghazni EWSSO visit is pre-filled on Samoon’s week from the mission log. Other staff weeks start empty.
 

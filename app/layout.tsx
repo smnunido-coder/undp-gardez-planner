@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "Gardez field planner", template: "%s · Gardez" },
-  description: "Weekly plans, missions, and partner workplans for the UNDP Gardez field office.",
+  description: "Missions, projects, and partner workplans for the UNDP Gardez field office.",
   robots: { index: false, follow: false },
   applicationName: "UNDP SE Missions",
   manifest: "/manifest.webmanifest",

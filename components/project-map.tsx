@@ -446,13 +446,13 @@ function ProjectOverlay({ project, onClose }: { project: MapProject; onClose: ()
       ) : null}
       <h3 className="mt-4 text-sm font-semibold text-navy">Latest updates</h3>
       {project.updates.length === 0 ? (
-        <p className="mt-1 text-sm text-muted-foreground">No mission or weekly plan has been filed for this project yet.</p>
+        <p className="mt-1 text-sm text-muted-foreground">No mission has been filed for this project yet.</p>
       ) : (
         <ol className="mt-2 space-y-3">
           {project.updates.map((update) => (
             <li key={`${update.kind}-${update.href}-${update.date}`} className="border-t border-border pt-2 text-sm">
               <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                {update.kind === "mission" ? "Mission" : "Weekly plan"} · {dateLabel(update)}
+                Mission · {dateLabel(update)}
               </p>
               <p className="mt-0.5 font-medium">{update.title}</p>
               {update.place ? <p className="text-muted-foreground">{update.place}</p> : null}
@@ -460,10 +460,10 @@ function ProjectOverlay({ project, onClose }: { project: MapProject; onClose: ()
               {update.detail ? <p className="mt-1 leading-5">{update.detail}</p> : null}
               <p className="mt-1 text-xs text-muted-foreground">
                 {update.status}
-                {update.kind === "mission" ? ` · ${update.btorDone ? "BTOR on file" : "BTOR not filed"}` : ""}
+                {` · ${update.btorDone ? "BTOR on file" : "BTOR not filed"}`}
               </p>
               <Link href={update.href} className="mt-1 inline-block text-sm font-medium text-primary">
-                {update.kind === "mission" ? "Open the mission" : "Open that week"}
+                Open the mission
               </Link>
             </li>
           ))}

@@ -178,7 +178,7 @@ for (const project of projects) {
 }
 const updates = await listFieldUpdates();
 const alccUpdates = updates["JICA-ALCC"] ?? [];
-assert(alccUpdates.some((update) => update.kind === "plan" && update.place.includes("Yousuf Khail")), "map plan update");
+assert(!alccUpdates.some((update) => update.kind === "plan"), "weekly plans stay off the project");
 assert(alccUpdates.some((update) => update.kind === "mission"), "map mission update");
 
 await saveBtor(

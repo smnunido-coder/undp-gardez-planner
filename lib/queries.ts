@@ -1,7 +1,6 @@
 import { all, get, run, transaction } from "@/lib/db";
 import { hashPassword } from "@/lib/passwords";
 import { DEFAULT_WORK_DAYS, normalizeWorkDays } from "@/lib/dates";
-import { activityLabel } from "@/lib/labels";
 import type { BtorPhoto, BtorReport, DayDraft, FieldUpdate, MapTag, Mission, PlanDay, PlanProject, Project, Staff, WorkplanItem } from "@/lib/types";
 
 type SqlRow = Record<string, unknown>;
@@ -697,13 +696,6 @@ export async function listFieldUpdates(): Promise<Record<string, FieldUpdate[]>>
      JOIN missions m ON m.id = mp.mission_id
      ORDER BY m.start_date DESC`,
   );
-  const plans = await all<SqlRow>(
-    `SELECT pdp.project_id, pd.day, pd.province, pd.location, pd.activity, pd.note, pd.staff_id, s.full_name
-     FROM plan_day_projects pdp
-     JOIN plan_days pd ON pd.id = pdp.plan_day_id
-     JOIN staff s ON s.id = pd.staff_id
-     ORDER BY pd.day DESC`,
-  );
   const grouped = new Map<string, FieldUpdate[]>();
   const push = (projectId: string, update: FieldUpdate) => {
     if (!projectId) return;
@@ -723,21 +715,6 @@ export async function listFieldUpdates(): Promise<Record<string, FieldUpdate[]>>
       who: text(row.who),
       href: `/missions/${text(row.id)}`,
       btorDone: flag(row.btor_done),
-    });
-  }
-  for (const row of plans) {
-    const place = [text(row.location), text(row.province)].filter(Boolean).join(", ");
-    push(text(row.project_id), {
-      kind: "plan",
-      date: text(row.day),
-      endDate: text(row.day),
-      title: activityLabel(text(row.activity)) || "Weekly plan",
-      place,
-      status: "Weekly plan",
-      detail: text(row.note),
-      who: text(row.full_name),
-      href: `/plan?week=${encodeURIComponent(text(row.day))}&staff=${encodeURIComponent(text(row.staff_id))}`,
-      btorDone: false,
     });
   }
   const result: Record<string, FieldUpdate[]> = {};

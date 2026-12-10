@@ -229,7 +229,7 @@ async function Admin({
             </label>
             <label className="flex items-center gap-2 text-sm sm:col-span-2">
               <input type="checkbox" name="active" value="1" defaultChecked={editingProject?.active ?? true} className="size-5 accent-primary" />
-              Show in weekly plans
+              Active
             </label>
             <div>
               <Button type="submit">Save project</Button>

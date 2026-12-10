@@ -3,7 +3,8 @@ import { connection } from "next/server";
 import { kabulToday, weekDates, weekStartFor } from "@/lib/dates";
 import { planRows, toCsv, toExcelXml } from "@/lib/export";
 import { matchingDays, type WeekFilters } from "@/lib/filters";
-import { getWorkDays, listStaff, plansBetween } from "@/lib/queries";
+import { withMissionDays } from "@/lib/mission-week";
+import { getWorkDays, listProjects, listStaff, missionsOverlapping, plansBetween } from "@/lib/queries";
 
 export async function GET(request: Request) {
   await connection();
@@ -20,11 +21,16 @@ export async function GET(request: Request) {
     programme: url.searchParams.get("programme") ?? "",
     province: url.searchParams.get("province") ?? "",
   };
-  const [staff, plans] = await Promise.all([
+  const [staff, projects, plans, missions] = await Promise.all([
     listStaff(),
+    listProjects(),
     plansBetween(dates[0] ?? weekStart, dates[dates.length - 1] ?? weekStart),
+    missionsOverlapping(dates[0] ?? weekStart, dates[dates.length - 1] ?? weekStart),
   ]);
-  const rows = planRows(matchingDays(plans, filters), new Map(staff.map((person) => [person.id, person])));
+  const rows = planRows(
+    matchingDays(withMissionDays(plans, missions, dates, projects), filters),
+    new Map(staff.map((person) => [person.id, person])),
+  );
   const format = url.searchParams.get("format") === "xls" ? "xls" : "csv";
   if (format === "xls") {
     return new Response(toExcelXml(rows), {

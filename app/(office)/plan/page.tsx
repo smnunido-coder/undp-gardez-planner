@@ -12,7 +12,8 @@ import { connection } from "next/server";
 import { addDays, canEditWeek, formatDayShort, formatWeekRange, kabulToday, weekDates, weekStartFor } from "@/lib/dates";
 import { ACTIVITIES, PROVINCES, activityLabel } from "@/lib/labels";
 import { byLastName } from "@/lib/names";
-import { getWorkDays, listProjects, listStaff, plansBetween } from "@/lib/queries";
+import { missionsOnDay, withMissionDays } from "@/lib/mission-week";
+import { getWorkDays, listProjects, listStaff, missionsOverlapping, plansBetween } from "@/lib/queries";
 import { one } from "@/lib/utils";
 
 export const metadata = { title: "My week" };
@@ -45,12 +46,17 @@ async function PlanForm({
   const viewed = staff.find((person) => person.id === one(params.staff)) ?? user;
   const own = viewed.id === user.id;
   const canFile = (own || user.isAdmin) && canEditWeek(dates, today, user.isAdmin);
-  const [projects, plans] = await Promise.all([
+  const [projects, plans, missions] = await Promise.all([
     listProjects(),
     plansBetween(dates[0] ?? weekStart, dates[dates.length - 1] ?? weekStart),
+    missionsOverlapping(dates[0] ?? weekStart, dates[dates.length - 1] ?? weekStart),
   ]);
   const active = projects.filter((project) => project.active);
-  const byDay = new Map(plans.filter((day) => day.staffId === viewed.id).map((day) => [day.day, day]));
+  const byDay = new Map(
+    withMissionDays(plans, missions, dates, projects)
+      .filter((day) => day.staffId === viewed.id)
+      .map((day) => [day.day, day]),
+  );
   const picker = [...active];
   for (const day of byDay.values()) {
     for (const project of day.projects) {
@@ -116,6 +122,7 @@ async function PlanForm({
       ) : null}
       {dates.map((day) => {
         const entry = byDay.get(day);
+        const dayMissions = missionsOnDay(missions, viewed.id, day);
         const selected = new Set(entry?.projects.map((project) => project.id) ?? []);
         const summary = [
           selected.size ? `${selected.size} project${selected.size === 1 ? "" : "s"}` : "No projects",
@@ -130,7 +137,7 @@ async function PlanForm({
             <input type="hidden" name="staffId" value={viewed.id} />
             <input type="hidden" name="day" value={day} />
             <Card className="overflow-hidden">
-              <details open={day === today || selected.size > 0 || Boolean(entry?.note)}>
+              <details open={day === today || selected.size > 0 || Boolean(entry?.note) || dayMissions.length > 0}>
                 <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3">
                   <span>
                     <span className="font-semibold text-navy">{formatDayShort(day)}</span>
@@ -140,6 +147,14 @@ async function PlanForm({
                   <span className="text-xs text-muted-foreground">{canFile ? "Edit" : "Closed"}</span>
                 </summary>
                 <fieldset disabled={!canFile} className="space-y-4 border-t border-border px-4 py-4">
+                  {dayMissions.map((mission) => (
+                    <p key={mission.id} className="text-sm">
+                      <Link href={`/missions/${mission.id}`} className="font-medium text-primary">
+                        {mission.title}
+                      </Link>
+                      {mission.location ? <span className="text-muted-foreground"> · {mission.location}</span> : null}
+                    </p>
+                  ))}
                   <ProjectChecks projects={picker} selected={selected} valueFor={(project) => `${day}|${project.id}`} />
                   <div className="grid gap-3 sm:grid-cols-2">
                     <label className="text-sm">

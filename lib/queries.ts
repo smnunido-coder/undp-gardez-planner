@@ -446,9 +446,13 @@ export async function listMissions(): Promise<Mission[]> {
 }
 
 export async function missionsCovering(day: string): Promise<Mission[]> {
+  return missionsOverlapping(day, day);
+}
+
+export async function missionsOverlapping(from: string, to: string): Promise<Mission[]> {
   const rows = await all<SqlRow>(
-    `${MISSION_SELECT} WHERE m.start_date <= ? AND m.end_date >= ? ORDER BY m.title`,
-    [day, day],
+    `${MISSION_SELECT} WHERE m.start_date <= ? AND m.end_date >= ? ORDER BY m.start_date, m.title`,
+    [to, from],
   );
   return rows.map(mapMission);
 }

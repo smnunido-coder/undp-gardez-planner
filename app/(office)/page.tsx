@@ -12,7 +12,8 @@ import { hrefWith, matchingDays, visibleStaff, type WeekFilters } from "@/lib/fi
 import { activityLabel, chipClass, isFieldActivity, statusClass } from "@/lib/labels";
 import { byLastName } from "@/lib/names";
 import { getCurrentUser } from "@/lib/auth";
-import { getWorkDays, listProjects, listStaff, listWeekStarts, missionsCovering, plansBetween } from "@/lib/queries";
+import { missionsOnDay, withMissionDays } from "@/lib/mission-week";
+import { getWorkDays, listProjects, listStaff, listWeekStarts, missionsCovering, missionsOverlapping, plansBetween } from "@/lib/queries";
 import { one } from "@/lib/utils";
 
 export const metadata = { title: "Dashboard" };
@@ -48,14 +49,17 @@ async function Dashboard({
     programme: one(params.programme),
     province: one(params.province),
   };
-  const [staff, projects, weekPlans, todayPlans, missions, history] = await Promise.all([
+  const [staff, projects, filedWeek, filedToday, missions, weekMissions, history] = await Promise.all([
     listStaff(),
     listProjects(),
     plansBetween(dates[0] ?? weekStart, dates[dates.length - 1] ?? weekStart),
     plansBetween(today, today),
     missionsCovering(today),
+    missionsOverlapping(dates[0] ?? weekStart, dates[dates.length - 1] ?? weekStart),
     listWeekStarts(),
   ]);
+  const weekPlans = withMissionDays(filedWeek, weekMissions, dates, projects);
+  const todayPlans = withMissionDays(filedToday, missions, [today], projects);
   const ordered = byLastName(staff);
   const matched = matchingDays(weekPlans, filters);
   const rows = visibleStaff(ordered, matched, filters, weekPlans);
@@ -202,6 +206,11 @@ async function Dashboard({
                   {" · "}
                   {day.projects.map((project) => project.shortName).join(", ") || "No project"}
                 </span>
+                {missionsOnDay(missions, day.staffId, today).map((mission) => (
+                  <Link key={mission.id} href={`/missions/${mission.id}`} className="mt-0.5 block text-sm font-medium text-primary hover:underline">
+                    {mission.title}
+                  </Link>
+                ))}
               </li>
             ))}
           </ul>
@@ -215,6 +224,7 @@ async function Dashboard({
                   <Link href={`/missions/${mission.id}`} className="font-medium text-primary hover:underline">
                     {mission.title}
                   </Link>
+                  {mission.location ? <span className="text-muted-foreground"> · {mission.location}</span> : null}
                   <Badge className={`ml-2 ${statusClass(mission.status)}`}>{mission.status}</Badge>
                 </li>
               ))}
@@ -266,13 +276,18 @@ async function Dashboard({
                               </Link>
                             ))}
                           </div>
-                        ) : (
+                        ) : entry?.activity || entry?.location || entry?.province ? null : (
                           <span className="text-slate-300">—</span>
                         )}
                         {entry?.activity ? <p className="mt-1 text-[11px] text-muted-foreground">{activityLabel(entry.activity)}</p> : null}
                         {entry && (entry.province || entry.location) ? (
                           <p className="text-[11px] text-muted-foreground">{[entry.province, entry.location].filter(Boolean).join(" · ")}</p>
                         ) : null}
+                        {missionsOnDay(weekMissions, person.id, day).map((mission) => (
+                          <Link key={mission.id} href={`/missions/${mission.id}`} className="mt-1 block text-[11px] font-medium text-primary">
+                            {mission.title}
+                          </Link>
+                        ))}
                       </td>
                     );
                   })}

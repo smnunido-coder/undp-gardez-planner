@@ -9,13 +9,14 @@ delete process.env.TURSO_DATABASE_URL;
 async function main() {
 const { loginKey, matchStaff } = await import("../lib/names");
 const { weekStartFor, weekDates, DEFAULT_WORK_DAYS } = await import("../lib/dates");
-const { listStaff, listProjects, listMissions, listWorkplans, listFieldUpdates, getPasswordHash, getStaff, getMission, getBtor, saveBtor, deleteBtor, latestBtorsByProject, listMapTags, saveMapTag, deleteMapTag, setPassword, replaceStaffWeek, plansBetween } = await import(
+const { listStaff, listProjects, listMissions, listWorkplans, listFieldUpdates, getPasswordHash, getStaff, getMission, getBtor, saveBtor, deleteBtor, latestBtorsByProject, listMapTags, saveMapTag, deleteMapTag, setPassword, replaceStaffWeek, plansBetween, missionsOverlapping } = await import(
   "../lib/queries"
 );
 const { btorDocx } = await import("../lib/btor-doc");
 const { listSites } = await import("../lib/site-queries");
 const { keyUpdates } = await import("../lib/key-updates");
 const { siteSymbol } = await import("../lib/tracker");
+const { withMissionDays } = await import("../lib/mission-week");
 const { isStaleBuildError } = await import("../lib/stale-build");
 const { verifyPassword } = await import("../lib/passwords");
 const { PROVINCE_SHAPES } = await import("../lib/geo/southeast");
@@ -45,6 +46,66 @@ const workplans = await listWorkplans();
 assert(staff.length === 12, `staff ${staff.length}`);
 assert(projects.length === 24, `projects ${projects.length}`);
 assert(missions.length === 11, `missions ${missions.length}`);
+const samkanai = withMissionDays(
+  [],
+  [
+    {
+      id: "MIS-SAM",
+      title: "Mission to Samkanai",
+      startDate: "2026-12-08",
+      endDate: "2026-12-09",
+      status: "Planned",
+      location: "Samkanai",
+      provinces: ["Paktya"],
+      purpose: "Site visit",
+      btorDone: false,
+      createdBy: "STF-11",
+      projectIds: ["REV2-EWSSO"],
+      staffIds: ["STF-11"],
+      siteIds: [],
+    },
+  ],
+  ["2026-12-08", "2026-12-09"],
+  projects,
+);
+assert(samkanai.length === 2 && samkanai.every((day) => day.location === "Samkanai" && day.activity === "site_visit"), "mission fills an empty week");
+const kept = withMissionDays(
+  [
+    {
+      id: "filed",
+      staffId: "STF-11",
+      day: "2026-12-08",
+      weekStart: "2026-12-05",
+      province: "Ghazni",
+      location: "Ghazni",
+      activity: "office",
+      note: "Already filed",
+      projects: [],
+    },
+  ],
+  [
+    {
+      id: "MIS-SAM",
+      title: "Mission to Samkanai",
+      startDate: "2026-12-08",
+      endDate: "2026-12-08",
+      status: "Planned",
+      location: "Samkanai",
+      provinces: ["Paktya"],
+      purpose: "Site visit",
+      btorDone: false,
+      createdBy: "STF-11",
+      projectIds: [],
+      staffIds: ["STF-11"],
+      siteIds: [],
+    },
+  ],
+  ["2026-12-08"],
+  projects,
+);
+assert(kept.length === 1 && kept[0]?.note === "Already filed", "a filed day stays filed");
+const october = await missionsOverlapping("2026-10-08", "2026-10-08");
+assert(october.some((mission) => mission.id === "MIS-2026-1008" && mission.staffIds.includes("STF-11")), "mission overlaps that day");
 assert(workplans.length === 74, `workplans ${workplans.length}`);
 assert(staff.filter((person) => person.isAdmin).map((person) => person.fullName).join() === "Dad Mohammad Samoon", "admin");
 assert(matchStaff(staff, "Durani").length === 1, "Durani");

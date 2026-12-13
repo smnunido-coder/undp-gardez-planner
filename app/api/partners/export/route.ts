@@ -38,7 +38,7 @@ export async function GET(request: Request) {
 <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
 ${sheet(
   "Weekly Updates",
-  ["Partner", "Project", "Province", "Focal", "Activity", "Week", "Updates", "Plan", "Issues", "Discussion", "Add to issue log"],
+  ["Partner", "Project", "Province", "Focal", "Target", "Week", "Achieved", "Plan", "Issues / risks", "Discussion", "Add to issue log"],
   updates.map((row) => [row.partnerName, row.project, row.province, row.focal, row.activityName, ending, row.updates, row.plan, row.issues, row.discussion, row.addToLog ? "Yes" : ""]),
 )}
 ${sheet(

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { crossSiteWrite, getOptionalPartner, partnerWriteStatus } from "@/lib/partner-auth";
-import { savePartnerUpdate } from "@/lib/partner-queries";
+import { savePartnerActivity, savePartnerUpdate } from "@/lib/partner-queries";
 
 export async function POST(request: Request) {
   if (crossSiteWrite(request)) return NextResponse.json({ error: "forbidden" }, { status: 403 });
@@ -9,16 +9,22 @@ export async function POST(request: Request) {
   if (!partner || denied !== 200) return NextResponse.json({ error: "unauthorized" }, { status: denied === 200 ? 401 : denied });
   const form = await request.formData();
   const week = String(form.get("week") ?? "");
+  const ids = [...new Set(form.getAll("activityId").map(String).filter(Boolean))];
   try {
-    await savePartnerUpdate(partner.id, {
-      activityId: String(form.get("activityId") ?? ""),
-      weekEnding: week,
-      updates: String(form.get("updates") ?? ""),
-      plan: String(form.get("plan") ?? ""),
-      issues: String(form.get("issues") ?? ""),
-      discussion: String(form.get("discussion") ?? ""),
-      addToLog: form.get("addToLog") === "yes",
-    });
+    for (const activityId of ids) {
+      const batched = form.has(`updates:${activityId}`) || form.has(`target:${activityId}`);
+      const target = String(form.get(`target:${activityId}`) ?? "");
+      if (target.trim()) await savePartnerActivity(partner.id, { id: activityId, name: target });
+      await savePartnerUpdate(partner.id, {
+        activityId,
+        weekEnding: week,
+        updates: String(form.get(batched ? `updates:${activityId}` : "updates") ?? ""),
+        plan: String(form.get(batched ? `plan:${activityId}` : "plan") ?? ""),
+        issues: String(form.get(batched ? `issues:${activityId}` : "issues") ?? ""),
+        discussion: String(form.get(batched ? `discussion:${activityId}` : "discussion") ?? ""),
+        addToLog: form.get(batched ? `addToLog:${activityId}` : "addToLog") === "yes",
+      });
+    }
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
     const status = message === "forbidden" ? 403 : 400;

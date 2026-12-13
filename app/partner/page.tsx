@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { PartnerWeekGrid } from "@/components/partner-week-grid";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { fieldClass } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { requirePartner } from "@/lib/partner-auth";
 import { activitiesFor, issuesForPartner, listWeeks, updatesFor } from "@/lib/partner-queries";
 import { one } from "@/lib/utils";
@@ -32,7 +32,7 @@ async function Workspace({ searchParams }: { searchParams: Promise<Record<string
   const updates = week ? await updatesFor(partner.id, week.ending) : [];
   const byActivity = new Map(updates.map((update) => [update.activityId, update]));
   return (
-    <main className="mx-auto min-h-dvh max-w-3xl px-4 py-6">
+    <main className="mx-auto min-h-dvh max-w-6xl px-4 py-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-sm font-medium text-primary">UNDP South-East · Weekly update</p>
@@ -48,7 +48,7 @@ async function Workspace({ searchParams }: { searchParams: Promise<Record<string
         <form className="mt-4" method="get">
           <label className="text-sm">
             <span className="mb-1 block font-medium">Week</span>
-            <select className={fieldClass} name="week" defaultValue={week.ending} onChange={undefined}>
+            <select className={fieldClass} name="week" defaultValue={week.ending}>
               {weeks.map((item) => (
                 <option key={item.ending} value={item.ending}>
                   {item.label}{item.biweekly ? " · biweekly meeting" : ""}
@@ -59,51 +59,26 @@ async function Workspace({ searchParams }: { searchParams: Promise<Record<string
           <Button type="submit" className="mt-2" variant="outline" size="sm">Show week</Button>
         </form>
       ) : <p className="mt-4 text-sm">No weeks are open yet.</p>}
-      <div className="mt-4 space-y-4">
-        {week ? activities.map((activity) => {
-          const update = byActivity.get(activity.id);
-          return (
-            <Card key={activity.id} className="space-y-3 p-4">
-              <form action="/api/partners/activities" method="post" className="flex flex-wrap items-end gap-2">
-                <input type="hidden" name="id" value={activity.id} />
-                <input type="hidden" name="week" value={week.ending} />
-                <label className="min-w-0 flex-1 text-sm">
-                  <span className="mb-1 block font-medium">Activity</span>
-                  <input className={fieldClass} name="name" defaultValue={activity.name} required />
-                </label>
-                <Button type="submit" variant="outline" size="sm">Rename</Button>
-              </form>
-              <form action="/api/partners/updates" method="post" className="space-y-3">
-                <input type="hidden" name="activityId" value={activity.id} />
-                <input type="hidden" name="week" value={week.ending} />
-                <label className="block text-sm">
-                  <span className="mb-1 block font-medium">Updates from last week</span>
-                  <Textarea name="updates" defaultValue={update?.updates ?? ""} rows={4} />
-                </label>
-                <label className="block text-sm">
-                  <span className="mb-1 block font-medium">Plan for next week</span>
-                  <Textarea name="plan" defaultValue={update?.plan ?? ""} rows={3} />
-                </label>
-                {week.biweekly ? (
-                  <label className="block text-sm">
-                    <span className="mb-1 block font-medium">Discussion points for the biweekly meeting</span>
-                    <Textarea name="discussion" defaultValue={update?.discussion ?? ""} rows={3} />
-                  </label>
-                ) : null}
-                <label className="block text-sm">
-                  <span className="mb-1 block font-medium">Issues / challenges</span>
-                  <Textarea name="issues" defaultValue={update?.issues ?? ""} rows={3} />
-                </label>
-                <label className="flex items-center gap-2 text-sm">
-                  <input type="checkbox" name="addToLog" value="yes" defaultChecked={update?.addToLog ?? false} className="size-5 accent-primary" />
-                  Add to Issue Log
-                </label>
-                <Button type="submit">Save this activity</Button>
-              </form>
-            </Card>
-          );
-        }) : null}
-      </div>
+      {week ? (
+        <div className="mt-4">
+          <PartnerWeekGrid
+            week={week.ending}
+            biweekly={week.biweekly}
+            rows={activities.map((activity) => {
+              const update = byActivity.get(activity.id);
+              return {
+                id: activity.id,
+                target: activity.name,
+                achieved: update?.updates ?? "",
+                plan: update?.plan ?? "",
+                issues: update?.issues ?? "",
+                discussion: update?.discussion ?? "",
+                addToLog: update?.addToLog ?? false,
+              };
+            })}
+          />
+        </div>
+      ) : null}
       <Card className="mt-4 p-4">
         <h2 className="font-semibold text-navy">Add activity</h2>
         <form action="/api/partners/activities" method="post" className="mt-3 flex flex-wrap items-end gap-2">

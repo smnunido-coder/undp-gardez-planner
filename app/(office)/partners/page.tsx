@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { PartnerWeekGrid } from "@/components/partner-week-grid";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { fieldClass } from "@/components/ui/input";
@@ -86,19 +87,23 @@ async function Consolidated({ searchParams }: { searchParams: Promise<Record<str
           <div className="flex items-end"><Button type="submit">Apply</Button></div>
         </form>
       </Card>
-      <div className="space-y-3">
-        {rows.map((row) => (
-          <Card key={row.activityId} className="p-4 text-sm">
-            <p className="text-xs text-muted-foreground">{row.partnerName} · {row.project} · {row.province}</p>
-            <h2 className="font-semibold text-navy">{row.activityName}</h2>
-            <p className="mt-2"><span className="font-medium">Updates: </span>{row.updates || "—"}</p>
-            <p className="mt-1"><span className="font-medium">Plan: </span>{row.plan || "—"}</p>
-            {week?.biweekly ? <p className="mt-1"><span className="font-medium">Discussion: </span>{row.discussion || "—"}</p> : null}
-            <p className="mt-1"><span className="font-medium">Issues: </span>{row.issues || "—"}{row.addToLog ? " · In the issue log" : ""}</p>
-          </Card>
-        ))}
-        {rows.length === 0 ? <p className="text-sm text-muted-foreground">No activities match these filters.</p> : null}
-      </div>
+      {week && rows.length > 0 ? (
+        <PartnerWeekGrid
+          week={week.ending}
+          biweekly={week.biweekly}
+          readOnly
+          rows={rows.map((row) => ({
+            id: row.activityId,
+            partner: row.partnerName,
+            target: row.activityName,
+            achieved: row.updates,
+            plan: row.plan,
+            issues: row.issues,
+            discussion: row.discussion,
+            addToLog: row.addToLog,
+          }))}
+        />
+      ) : <p className="text-sm text-muted-foreground">No activities match these filters.</p>}
     </div>
   );
 }

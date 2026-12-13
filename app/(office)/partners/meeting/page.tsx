@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { connection } from "next/server";
+import { PartnerWeekGrid } from "@/components/partner-week-grid";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { fieldClass } from "@/components/ui/input";
@@ -31,7 +32,6 @@ async function Meeting({ searchParams }: { searchParams: Promise<Record<string, 
   const rows = week ? await consolidatedUpdates({ week: week.ending }) : [];
   const issues = week ? await listIssues({ week: week.ending }) : [];
   const openIssues = issues.filter((issue) => issue.status !== "Resolved");
-  const partners = [...new Set(rows.map((row) => row.partnerName))];
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -50,25 +50,23 @@ async function Meeting({ searchParams }: { searchParams: Promise<Record<string, 
         </label>
         <Button type="submit" className="mt-2" variant="outline" size="sm">Show</Button>
       </form>
-      {partners.map((name) => {
-        const items = rows.filter((row) => row.partnerName === name && (row.discussion || row.updates || row.issues));
-        if (!items.length) return null;
-        return (
-          <Card key={name} className="p-4">
-            <h2 className="font-semibold text-navy">{name}</h2>
-            <ul className="mt-2 space-y-3 text-sm">
-              {items.map((row) => (
-                <li key={row.activityId}>
-                  <p className="font-medium">{row.activityName}</p>
-                  {row.updates ? <p className="text-muted-foreground">Update: {row.updates}</p> : null}
-                  {row.discussion ? <p>Discussion: {row.discussion}</p> : null}
-                  {row.issues ? <p className="text-muted-foreground">Issue: {row.issues}</p> : null}
-                </li>
-              ))}
-            </ul>
-          </Card>
-        );
-      })}
+      {week ? (
+        <PartnerWeekGrid
+          week={week.ending}
+          biweekly
+          readOnly
+          rows={rows.filter((row) => row.discussion || row.updates || row.plan || row.issues).map((row) => ({
+            id: row.activityId,
+            partner: row.partnerName,
+            target: row.activityName,
+            achieved: row.updates,
+            plan: row.plan,
+            issues: row.issues,
+            discussion: row.discussion,
+            addToLog: row.addToLog,
+          }))}
+        />
+      ) : null}
       <Card className="p-4">
         <h2 className="font-semibold text-navy">Open issues this week</h2>
         {openIssues.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">None.</p> : (

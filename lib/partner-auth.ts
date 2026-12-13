@@ -85,6 +85,6 @@ export async function getOptionalPartner(): Promise<PartnerAccount | null> {
 
 export async function requirePartner(): Promise<PartnerAccount> {
   const partner = await getOptionalPartner();
-  if (!partner) redirect("/partners/login");
+  if (!partner) redirect("/login");
   return partner;
 }

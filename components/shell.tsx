@@ -14,6 +14,7 @@ export function Shell({
   const items = [
     { href: "/", label: "Dashboard" },
     { href: "/missions", label: "Missions" },
+    { href: "/partners", label: "Partners" },
     { href: "/projects", label: "Projects" },
     { href: "/sites", label: "Sites" },
     { href: "/summary", label: "Summary" },

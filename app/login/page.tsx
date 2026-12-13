@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -122,6 +123,7 @@ async function LoginForm({
           </form>
         )}
       </Card>
+      <Link href="/partners/login" className="mt-4 block text-sm font-medium text-primary">Partner weekly update sign in</Link>
       <p className="mt-4 text-xs leading-5 text-muted-foreground">
         Samoon sets each password and can change it. Changing a password signs that person out of other phones. This phone remembers you for 60 days.
       </p>

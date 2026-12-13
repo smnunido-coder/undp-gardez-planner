@@ -1,0 +1,804 @@
+{
+  "partners": [
+    {
+      "id": "ord",
+      "name": "ORD",
+      "username": "ord",
+      "project": "STFA REEP",
+      "province": "Paktya and Logar",
+      "focal": "",
+      "email": "",
+      "sort": 0
+    },
+    {
+      "id": "omeed",
+      "name": "OMEED",
+      "username": "omeed",
+      "project": "STFA REEP",
+      "province": "Ghazni",
+      "focal": "",
+      "email": "",
+      "sort": 1
+    },
+    {
+      "id": "has",
+      "name": "HAS (Humanitarian Assistance Society)",
+      "username": "has",
+      "project": "REVIVE-II (RoK II)",
+      "province": "Paktya and Ghazni",
+      "focal": "Asadullah Salarzai (Project Manager)",
+      "email": "projectmanager@has.af",
+      "sort": 2
+    },
+    {
+      "id": "ewsso",
+      "name": "EWSSO (Ehsas Welfare and Social Services Organization)",
+      "username": "ewsso",
+      "project": "REVIVE-II – MSMEs Support",
+      "province": "Paktia and Ghazni",
+      "focal": "Ahmad Ozair Amani",
+      "email": "",
+      "sort": 3
+    },
+    {
+      "id": "eptdo",
+      "name": "EPTDO",
+      "username": "eptdo",
+      "project": "REVIVE-II – Tree Plantation and Green Jobs",
+      "province": "Paktia and Ghazni",
+      "focal": "Engineer Feroz Muhammadzaie",
+      "email": "",
+      "sort": 4
+    },
+    {
+      "id": "ohad",
+      "name": "OHAD",
+      "username": "ohad",
+      "project": "REVIVE-II",
+      "province": "Ghazni",
+      "focal": "",
+      "email": "",
+      "sort": 5
+    },
+    {
+      "id": "waho",
+      "name": "WAHO",
+      "username": "waho",
+      "project": "REVIVE-II – Construction of Green House",
+      "province": "Paktia",
+      "focal": "Syed Irfan Sayedzai (Project Manager)",
+      "email": "s.irfan@wahorg.com",
+      "sort": 6
+    },
+    {
+      "id": "dwsso",
+      "name": "DWSSO",
+      "username": "dwsso",
+      "project": "JICA-II",
+      "province": "",
+      "focal": "",
+      "email": "",
+      "sort": 7
+    },
+    {
+      "id": "wncc",
+      "name": "WNCC",
+      "username": "wncc",
+      "project": "JICA-II",
+      "province": "Paktika",
+      "focal": "",
+      "email": "",
+      "sort": 8
+    },
+    {
+      "id": "alcc",
+      "name": "Afghan Laser ECC (ALCC)",
+      "username": "alcc",
+      "project": "JICA-II",
+      "province": "Paktika",
+      "focal": "",
+      "email": "",
+      "sort": 9
+    },
+    {
+      "id": "fmcc",
+      "name": "Farhad Matoonyar CC (FMCC)",
+      "username": "fmcc",
+      "project": "JICA-II",
+      "province": "Paktika",
+      "focal": "Farhad Matoonyar",
+      "email": "",
+      "sort": 10
+    },
+    {
+      "id": "omaid",
+      "name": "Omaid Sahel",
+      "username": "omaid",
+      "project": "JICA-II",
+      "province": "",
+      "focal": "",
+      "email": "",
+      "sort": 11
+    }
+  ],
+  "weeks": [
+    {
+      "ending": "2026-12-10",
+      "label": "Week ending Thu 10 Dec 2026",
+      "biweekly": false
+    },
+    {
+      "ending": "2026-12-17",
+      "label": "Week ending Thu 17 Dec 2026",
+      "biweekly": true
+    },
+    {
+      "ending": "2026-12-24",
+      "label": "Week ending Thu 24 Dec 2026",
+      "biweekly": false
+    },
+    {
+      "ending": "2026-12-31",
+      "label": "Week ending Thu 31 Dec 2026",
+      "biweekly": true
+    },
+    {
+      "ending": "2027-01-07",
+      "label": "Week ending Thu 07 Jan 2027",
+      "biweekly": false
+    },
+    {
+      "ending": "2027-01-14",
+      "label": "Week ending Thu 14 Jan 2027",
+      "biweekly": true
+    },
+    {
+      "ending": "2027-01-21",
+      "label": "Week ending Thu 21 Jan 2027",
+      "biweekly": false
+    },
+    {
+      "ending": "2027-01-28",
+      "label": "Week ending Thu 28 Jan 2027",
+      "biweekly": true
+    },
+    {
+      "ending": "2027-02-04",
+      "label": "Week ending Thu 04 Feb 2027",
+      "biweekly": false
+    },
+    {
+      "ending": "2027-02-11",
+      "label": "Week ending Thu 11 Feb 2027",
+      "biweekly": true
+    },
+    {
+      "ending": "2027-02-18",
+      "label": "Week ending Thu 18 Feb 2027",
+      "biweekly": false
+    },
+    {
+      "ending": "2027-02-25",
+      "label": "Week ending Thu 25 Feb 2027",
+      "biweekly": true
+    },
+    {
+      "ending": "2027-03-04",
+      "label": "Week ending Thu 04 Mar 2027",
+      "biweekly": false
+    },
+    {
+      "ending": "2027-03-11",
+      "label": "Week ending Thu 11 Mar 2027",
+      "biweekly": true
+    },
+    {
+      "ending": "2027-03-18",
+      "label": "Week ending Thu 18 Mar 2027",
+      "biweekly": false
+    },
+    {
+      "ending": "2027-03-25",
+      "label": "Week ending Thu 25 Mar 2027",
+      "biweekly": true
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-ord-1",
+      "partnerId": "ord",
+      "name": "Activity 1",
+      "sort": 1
+    },
+    {
+      "id": "act-ord-2",
+      "partnerId": "ord",
+      "name": "Activity 2",
+      "sort": 2
+    },
+    {
+      "id": "act-ord-3",
+      "partnerId": "ord",
+      "name": "Activity 3",
+      "sort": 3
+    },
+    {
+      "id": "act-ord-4",
+      "partnerId": "ord",
+      "name": "Activity 4",
+      "sort": 4
+    },
+    {
+      "id": "act-ord-5",
+      "partnerId": "ord",
+      "name": "Activity 5",
+      "sort": 5
+    },
+    {
+      "id": "act-ord-6",
+      "partnerId": "ord",
+      "name": "Activity 6",
+      "sort": 6
+    },
+    {
+      "id": "act-ord-7",
+      "partnerId": "ord",
+      "name": "Activity 7",
+      "sort": 7
+    },
+    {
+      "id": "act-omeed-1",
+      "partnerId": "omeed",
+      "name": "Activity 1",
+      "sort": 1
+    },
+    {
+      "id": "act-omeed-2",
+      "partnerId": "omeed",
+      "name": "Activity 2",
+      "sort": 2
+    },
+    {
+      "id": "act-omeed-3",
+      "partnerId": "omeed",
+      "name": "Activity 3",
+      "sort": 3
+    },
+    {
+      "id": "act-omeed-4",
+      "partnerId": "omeed",
+      "name": "Activity 4",
+      "sort": 4
+    },
+    {
+      "id": "act-omeed-5",
+      "partnerId": "omeed",
+      "name": "Activity 5",
+      "sort": 5
+    },
+    {
+      "id": "act-omeed-6",
+      "partnerId": "omeed",
+      "name": "Activity 6",
+      "sort": 6
+    },
+    {
+      "id": "act-omeed-7",
+      "partnerId": "omeed",
+      "name": "Activity 7",
+      "sort": 7
+    },
+    {
+      "id": "act-has-1",
+      "partnerId": "has",
+      "name": "Project registration and MoU",
+      "sort": 1
+    },
+    {
+      "id": "act-has-2",
+      "partnerId": "has",
+      "name": "Mobilize 3–6 female social mobilizer and mahram pairs",
+      "sort": 2
+    },
+    {
+      "id": "act-has-3",
+      "partnerId": "has",
+      "name": "Map communities and facilitate local planning dialogues — Target: 7,500 direct community engagement participants.",
+      "sort": 3
+    },
+    {
+      "id": "act-has-4",
+      "partnerId": "has",
+      "name": "Deliver psychosocial support and PSEA awareness sessions",
+      "sort": 4
+    },
+    {
+      "id": "act-has-5",
+      "partnerId": "has",
+      "name": "Establish or strengthen 10 functional community engagement and oversight committees",
+      "sort": 5
+    },
+    {
+      "id": "act-has-6",
+      "partnerId": "has",
+      "name": "Establish or rehabilitate 4 family- and women-friendly safe spaces",
+      "sort": 6
+    },
+    {
+      "id": "act-has-7",
+      "partnerId": "has",
+      "name": "Build capacity of 125 local officials and community leaders",
+      "sort": 7
+    },
+    {
+      "id": "act-has-8",
+      "partnerId": "has",
+      "name": "Monitor safe access for women — Target: more than 85%.",
+      "sort": 8
+    },
+    {
+      "id": "act-has-9",
+      "partnerId": "has",
+      "name": "Establishment of the Early Recovery Committes",
+      "sort": 9
+    },
+    {
+      "id": "act-has-10",
+      "partnerId": "has",
+      "name": "Preparing presentations covering various topics related to social cohesion.",
+      "sort": 10
+    },
+    {
+      "id": "act-ewsso-1",
+      "partnerId": "ewsso",
+      "name": "2.3 MSMEs Support Project",
+      "sort": 1
+    },
+    {
+      "id": "act-ewsso-2",
+      "partnerId": "ewsso",
+      "name": "Activity 2",
+      "sort": 2
+    },
+    {
+      "id": "act-ewsso-3",
+      "partnerId": "ewsso",
+      "name": "Activity 3",
+      "sort": 3
+    },
+    {
+      "id": "act-ewsso-4",
+      "partnerId": "ewsso",
+      "name": "Activity 4",
+      "sort": 4
+    },
+    {
+      "id": "act-ewsso-5",
+      "partnerId": "ewsso",
+      "name": "Activity 5",
+      "sort": 5
+    },
+    {
+      "id": "act-ewsso-6",
+      "partnerId": "ewsso",
+      "name": "Activity 6",
+      "sort": 6
+    },
+    {
+      "id": "act-ewsso-7",
+      "partnerId": "ewsso",
+      "name": "Activity 7",
+      "sort": 7
+    },
+    {
+      "id": "act-eptdo-1",
+      "partnerId": "eptdo",
+      "name": "2.1 Tree Plantation and Green Jobs",
+      "sort": 1
+    },
+    {
+      "id": "act-eptdo-2",
+      "partnerId": "eptdo",
+      "name": "Activity 2",
+      "sort": 2
+    },
+    {
+      "id": "act-eptdo-3",
+      "partnerId": "eptdo",
+      "name": "Activity 3",
+      "sort": 3
+    },
+    {
+      "id": "act-eptdo-4",
+      "partnerId": "eptdo",
+      "name": "Activity 4",
+      "sort": 4
+    },
+    {
+      "id": "act-eptdo-5",
+      "partnerId": "eptdo",
+      "name": "Activity 5",
+      "sort": 5
+    },
+    {
+      "id": "act-eptdo-6",
+      "partnerId": "eptdo",
+      "name": "Activity 6",
+      "sort": 6
+    },
+    {
+      "id": "act-eptdo-7",
+      "partnerId": "eptdo",
+      "name": "Activity 7",
+      "sort": 7
+    },
+    {
+      "id": "act-ohad-1",
+      "partnerId": "ohad",
+      "name": "Activity 1",
+      "sort": 1
+    },
+    {
+      "id": "act-ohad-2",
+      "partnerId": "ohad",
+      "name": "Activity 2",
+      "sort": 2
+    },
+    {
+      "id": "act-ohad-3",
+      "partnerId": "ohad",
+      "name": "Activity 3",
+      "sort": 3
+    },
+    {
+      "id": "act-ohad-4",
+      "partnerId": "ohad",
+      "name": "Activity 4",
+      "sort": 4
+    },
+    {
+      "id": "act-ohad-5",
+      "partnerId": "ohad",
+      "name": "Activity 5",
+      "sort": 5
+    },
+    {
+      "id": "act-ohad-6",
+      "partnerId": "ohad",
+      "name": "Activity 6",
+      "sort": 6
+    },
+    {
+      "id": "act-ohad-7",
+      "partnerId": "ohad",
+      "name": "Activity 7",
+      "sort": 7
+    },
+    {
+      "id": "act-waho-1",
+      "partnerId": "waho",
+      "name": "Green House",
+      "sort": 1
+    },
+    {
+      "id": "act-waho-2",
+      "partnerId": "waho",
+      "name": "Activity 2",
+      "sort": 2
+    },
+    {
+      "id": "act-waho-3",
+      "partnerId": "waho",
+      "name": "Activity 3",
+      "sort": 3
+    },
+    {
+      "id": "act-waho-4",
+      "partnerId": "waho",
+      "name": "Activity 4",
+      "sort": 4
+    },
+    {
+      "id": "act-waho-5",
+      "partnerId": "waho",
+      "name": "Activity 5",
+      "sort": 5
+    },
+    {
+      "id": "act-waho-6",
+      "partnerId": "waho",
+      "name": "Activity 6",
+      "sort": 6
+    },
+    {
+      "id": "act-waho-7",
+      "partnerId": "waho",
+      "name": "Activity 7",
+      "sort": 7
+    },
+    {
+      "id": "act-dwsso-1",
+      "partnerId": "dwsso",
+      "name": "Activity 1",
+      "sort": 1
+    },
+    {
+      "id": "act-dwsso-2",
+      "partnerId": "dwsso",
+      "name": "Activity 2",
+      "sort": 2
+    },
+    {
+      "id": "act-dwsso-3",
+      "partnerId": "dwsso",
+      "name": "Activity 3",
+      "sort": 3
+    },
+    {
+      "id": "act-dwsso-4",
+      "partnerId": "dwsso",
+      "name": "Activity 4",
+      "sort": 4
+    },
+    {
+      "id": "act-dwsso-5",
+      "partnerId": "dwsso",
+      "name": "Activity 5",
+      "sort": 5
+    },
+    {
+      "id": "act-dwsso-6",
+      "partnerId": "dwsso",
+      "name": "Activity 6",
+      "sort": 6
+    },
+    {
+      "id": "act-dwsso-7",
+      "partnerId": "dwsso",
+      "name": "Activity 7",
+      "sort": 7
+    },
+    {
+      "id": "act-wncc-1",
+      "partnerId": "wncc",
+      "name": "Activity 1",
+      "sort": 1
+    },
+    {
+      "id": "act-wncc-2",
+      "partnerId": "wncc",
+      "name": "Activity 2",
+      "sort": 2
+    },
+    {
+      "id": "act-wncc-3",
+      "partnerId": "wncc",
+      "name": "Activity 3",
+      "sort": 3
+    },
+    {
+      "id": "act-wncc-4",
+      "partnerId": "wncc",
+      "name": "Activity 4",
+      "sort": 4
+    },
+    {
+      "id": "act-wncc-5",
+      "partnerId": "wncc",
+      "name": "Activity 5",
+      "sort": 5
+    },
+    {
+      "id": "act-wncc-6",
+      "partnerId": "wncc",
+      "name": "Activity 6",
+      "sort": 6
+    },
+    {
+      "id": "act-wncc-7",
+      "partnerId": "wncc",
+      "name": "Activity 7",
+      "sort": 7
+    },
+    {
+      "id": "act-alcc-1",
+      "partnerId": "alcc",
+      "name": "Activity 1",
+      "sort": 1
+    },
+    {
+      "id": "act-alcc-2",
+      "partnerId": "alcc",
+      "name": "Activity 2",
+      "sort": 2
+    },
+    {
+      "id": "act-alcc-3",
+      "partnerId": "alcc",
+      "name": "Activity 3",
+      "sort": 3
+    },
+    {
+      "id": "act-alcc-4",
+      "partnerId": "alcc",
+      "name": "Activity 4",
+      "sort": 4
+    },
+    {
+      "id": "act-alcc-5",
+      "partnerId": "alcc",
+      "name": "Activity 5",
+      "sort": 5
+    },
+    {
+      "id": "act-alcc-6",
+      "partnerId": "alcc",
+      "name": "Activity 6",
+      "sort": 6
+    },
+    {
+      "id": "act-alcc-7",
+      "partnerId": "alcc",
+      "name": "Activity 7",
+      "sort": 7
+    },
+    {
+      "id": "act-fmcc-1",
+      "partnerId": "fmcc",
+      "name": "Activity 1",
+      "sort": 1
+    },
+    {
+      "id": "act-fmcc-2",
+      "partnerId": "fmcc",
+      "name": "Activity 2",
+      "sort": 2
+    },
+    {
+      "id": "act-fmcc-3",
+      "partnerId": "fmcc",
+      "name": "Activity 3",
+      "sort": 3
+    },
+    {
+      "id": "act-fmcc-4",
+      "partnerId": "fmcc",
+      "name": "Activity 4",
+      "sort": 4
+    },
+    {
+      "id": "act-fmcc-5",
+      "partnerId": "fmcc",
+      "name": "Activity 5",
+      "sort": 5
+    },
+    {
+      "id": "act-fmcc-6",
+      "partnerId": "fmcc",
+      "name": "Activity 6",
+      "sort": 6
+    },
+    {
+      "id": "act-fmcc-7",
+      "partnerId": "fmcc",
+      "name": "Activity 7",
+      "sort": 7
+    },
+    {
+      "id": "act-omaid-1",
+      "partnerId": "omaid",
+      "name": "Activity 1",
+      "sort": 1
+    },
+    {
+      "id": "act-omaid-2",
+      "partnerId": "omaid",
+      "name": "Activity 2",
+      "sort": 2
+    },
+    {
+      "id": "act-omaid-3",
+      "partnerId": "omaid",
+      "name": "Activity 3",
+      "sort": 3
+    },
+    {
+      "id": "act-omaid-4",
+      "partnerId": "omaid",
+      "name": "Activity 4",
+      "sort": 4
+    },
+    {
+      "id": "act-omaid-5",
+      "partnerId": "omaid",
+      "name": "Activity 5",
+      "sort": 5
+    },
+    {
+      "id": "act-omaid-6",
+      "partnerId": "omaid",
+      "name": "Activity 6",
+      "sort": 6
+    },
+    {
+      "id": "act-omaid-7",
+      "partnerId": "omaid",
+      "name": "Activity 7",
+      "sort": 7
+    }
+  ],
+  "updates": [
+    {
+      "activityId": "act-has-1",
+      "week": "2026-12-10",
+      "updates": "On track. Registration completed; official letter received from the Ministry of Economy. Required documents submitted to the Ministry of Refugees on 6 December for the MoU process.\nIssue: soft activities such as social cohesion need extra time for review and approval by the authorities.\nSupport needed: UNDP may coordinate with the Ministry of Refugees to expedite the MoU. (Copied from email.)",
+      "plan": "",
+      "issues": "Issue: soft activities such as social cohesion need extra time for review and approval by the authorities.\nSupport needed: UNDP may coordinate with the Ministry of Refugees to expedite the MoU. (Copied from email.)",
+      "discussion": "",
+      "addToLog": true
+    },
+    {
+      "activityId": "act-has-2",
+      "week": "2026-12-10",
+      "updates": "Delayed. After concerns raised by local authorities, interviews will be held again; a letter was sent to the Directorate of Economy asking permission. Interviews tentatively scheduled for 17 December 2026, subject to approval. (Copied from email.)",
+      "plan": "",
+      "issues": "",
+      "discussion": "",
+      "addToLog": false
+    },
+    {
+      "activityId": "act-has-3",
+      "week": "2026-12-10",
+      "updates": "Delayed. No progress, because of MoU. (Copied from email.)",
+      "plan": "",
+      "issues": "",
+      "discussion": "",
+      "addToLog": false
+    },
+    {
+      "activityId": "act-has-4",
+      "week": "2026-12-10",
+      "updates": "Not started. No progress, because of MoU. Sensitivities raised by local authorities on PSEA and PSS topics. (Copied from email.)",
+      "plan": "",
+      "issues": "",
+      "discussion": "",
+      "addToLog": false
+    },
+    {
+      "activityId": "act-has-10",
+      "week": "2026-12-10",
+      "updates": "On track. Presentations on Social Cohesion, Conflict Resolution, CB M&E and CRM/CFM prepared in local languages. No issue. (Copied from email.)",
+      "plan": "",
+      "issues": "",
+      "discussion": "",
+      "addToLog": false
+    },
+    {
+      "activityId": "act-ewsso-1",
+      "week": "2026-12-10",
+      "updates": "Completed the Rapid Needs Assessment in Ghazni and Paktia and submitted the RNA report to UNDP. Selected 150 eligible MSMEs in Ghazni (80% targeted to be women-led). UNDP SER (Janazeb Durani) verified 40 selected MSMEs in Ghazni on 08 Dec 2026. Started Business Development Plans for the 40 verified MSMEs. Master Beneficiary Database to be submitted by COB.\nIssues: none reported. (Copied from email.)",
+      "plan": "Complete M&E verification and spot checks. Complete BDPs and equipment BOQs for all 40 MSMEs in Ghazni and submit to UNDP SER and PMU. Publish the RFQ for equipment. Procure and deliver equipment to Ghazni, with UNDP SER sample checking. Distribute equipment to all 40 MSMEs with signed handover forms. (Copied from email.)",
+      "issues": "",
+      "discussion": "",
+      "addToLog": false
+    },
+    {
+      "activityId": "act-eptdo-1",
+      "week": "2026-12-10",
+      "updates": "05 Dec: interviewed five of six shortlisted candidates for Site Engineer; one selected as preferred candidate.\n06 Dec: technical assessment of Jangal Bagh site (Ghazni) for drip irrigation, water storage and solar power designs.\n07 Dec: technical assessment of Dara-e-Mullah Qudrat site (Three Pay Village, Ghazni); got a community commitment letter and a list of proposed tree species, both endorsed by the Ghazni Provincial Agriculture Directorate.\n07 Dec: joined the weekly UNDP online meeting.\nIssues: delay in staff recruitment; interviewed candidates did not fully meet the qualifications. (Copied from email.)",
+      "plan": "Set up seedling protection committees; community volunteer committees; and worker identification and referral committees in Paktia and Ghazni. Finalise cooperation agreements with the Ghazni Provincial Agriculture Directorate and community representatives. (Copied from email.)",
+      "issues": "Issues: delay in staff recruitment; interviewed candidates did not fully meet the qualifications. (Copied from email.)",
+      "discussion": "",
+      "addToLog": true
+    },
+    {
+      "activityId": "act-waho-1",
+      "week": "2026-12-10",
+      "updates": "Completed site selection with the district authorities in Chamkani and Laja Ahmadkhil (Paktia). Completed beneficiary identification and selection for the 15 greenhouses. Received RFQs from vendors after the BoQ was announced on the Akbar website. Coordinated with the UNDP regional office on UNDP verification of the selected sites; construction will start after UNDP confirms.\nIssues: no major delays; selected sites are awaiting UNDP verification and confirmation. (Copied from email.)",
+      "plan": "Follow up with UNDP for confirmation of the selected greenhouse sites after verification. Meet the UNDP regional office to discuss the procurement plan and review the RFQs. Prepare for greenhouse construction once UNDP confirms the sites. (Copied from email.)",
+      "issues": "Issues: no major delays; selected sites are awaiting UNDP verification and confirmation. (Copied from email.)",
+      "discussion": "",
+      "addToLog": true
+    }
+  ]
+}

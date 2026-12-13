@@ -11,6 +11,7 @@ import { EXTRA_PROGRAMMES, TRACKER_ROWS, prepareTrackerRows, programmeStatements
 import { DEFAULT_WORK_DAYS, parseWindow } from "@/lib/dates";
 import { loginKey } from "@/lib/names";
 import { hashPassword, verifyPassword } from "@/lib/passwords";
+import { ensurePartners } from "@/lib/partner-seed";
 
 const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS staff (
@@ -207,6 +208,56 @@ const SCHEMA = [
     created_by TEXT,
     created_at TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS partners (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    username TEXT NOT NULL UNIQUE,
+    project TEXT NOT NULL DEFAULT '',
+    province TEXT NOT NULL DEFAULT '',
+    focal TEXT NOT NULL DEFAULT '',
+    email TEXT NOT NULL DEFAULT '',
+    password_hash TEXT NOT NULL DEFAULT '',
+    session_version INTEGER NOT NULL DEFAULT 1,
+    active INTEGER NOT NULL DEFAULT 1,
+    sort_order INTEGER NOT NULL DEFAULT 0
+  )`,
+  `CREATE TABLE IF NOT EXISTS partner_activities (
+    id TEXT PRIMARY KEY,
+    partner_id TEXT NOT NULL,
+    name TEXT NOT NULL,
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    active INTEGER NOT NULL DEFAULT 1
+  )`,
+  `CREATE TABLE IF NOT EXISTS partner_weeks (
+    ending TEXT PRIMARY KEY,
+    label TEXT NOT NULL,
+    biweekly INTEGER NOT NULL DEFAULT 0
+  )`,
+  `CREATE TABLE IF NOT EXISTS partner_updates (
+    activity_id TEXT NOT NULL,
+    week_ending TEXT NOT NULL,
+    updates TEXT NOT NULL DEFAULT '',
+    plan TEXT NOT NULL DEFAULT '',
+    issues TEXT NOT NULL DEFAULT '',
+    discussion TEXT NOT NULL DEFAULT '',
+    add_to_log INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (activity_id, week_ending)
+  )`,
+  `CREATE TABLE IF NOT EXISTS partner_issues (
+    id TEXT PRIMARY KEY,
+    activity_id TEXT,
+    week_ending TEXT NOT NULL DEFAULT '',
+    partner_id TEXT NOT NULL,
+    project TEXT NOT NULL DEFAULT '',
+    activity_name TEXT NOT NULL DEFAULT '',
+    issue TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'Open',
+    action_by TEXT NOT NULL DEFAULT '',
+    remarks TEXT NOT NULL DEFAULT '',
+    source TEXT NOT NULL DEFAULT 'auto',
+    updated_at TEXT NOT NULL
+  )`,
 ];
 
 const globalForDb = globalThis as unknown as {
@@ -387,6 +438,7 @@ async function init() {
   }
   await ensurePasswords(client);
   await ensureTracker(client);
+  await ensurePartners(client);
 }
 
 async function ensureTracker(client: Client) {

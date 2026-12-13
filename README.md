@@ -63,6 +63,7 @@ SQLite on the Vercel filesystem does not keep writes. Production uses [Turso](ht
 - **Sites.** The 179 SER tracker activities, linked to a parent project when the contract number matches. Staff record progress, the latest update, the next step, risk, RAG, contract stage, and a photo. Each save keeps the previous update.
 - **Summary.** Counts by status, programme, sector, province and district, plus a Key updates note for senior management that can be copied.
 - **Map.** An OpenStreetMap of the South-East that zooms from province to village. Project pins open the project record. Anyone signed in can tag a place and link it to a project.
+- **Partners.** Each implementing partner signs in separately and files a weekly update for their own activities. UNDP staff see all 12 partners, the biweekly meeting notes, and the issue log. Samoon manages the partner usernames from Partner accounts.
 - **Workplans.** Partner activities as a month-by-month bar chart.
 - **Password.** Each person can change their own password. It can be any text, of any length. An admin can set anyone's password from the staff form. Leave that box blank to keep the current password.
 - **Admin** (Samoon, or anyone else marked admin). Add or edit staff and projects, and change which days count as the work week. Default is Saturday–Thursday.

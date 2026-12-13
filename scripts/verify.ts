@@ -248,6 +248,50 @@ assert(tagged.some((tag) => tag.name === "Yousuf Khail" && tag.projectId === "JI
 await deleteMapTag(tagged[0]!.id);
 assert((await listMapTags()).length === tagged.length - 1, "map tag removed");
 
+const { partnerMayAccess, partnerWriteStatus } = await import("../lib/partner-auth");
+const { activitiesFor, updatesFor, savePartnerUpdate, listIssues, saveIssueFields, getPartnerByUsername, listPartners } = await import("../lib/partner-queries");
+const { partnerBlockedFromInternalApi } = await import("../proxy");
+assert((await listPartners()).length === 12, "12 partners");
+assert((await getPartnerByUsername("has"))?.passwordHash.startsWith("scrypt$"), "partner password is hashed");
+assert(partnerMayAccess("has", "has") && !partnerMayAccess("has", "ord"), "partner isolation rule");
+assert(partnerBlockedFromInternalApi("/api/sites/export", true, false), "partner blocked from sites");
+assert(partnerBlockedFromInternalApi("/api/missions", true, false) || partnerBlockedFromInternalApi("/api/btor", true, false), "partner blocked from missions api");
+assert(!partnerBlockedFromInternalApi("/api/partners/updates", true, false), "partner can post own updates");
+assert(!partnerBlockedFromInternalApi("/api/sites/export", true, true), "staff cookie still reaches sites");
+assert(partnerWriteStatus(null, "has") === 401, "update without a session is 401");
+assert(partnerWriteStatus("ord", "has") === 403, "other partner write is 403");
+assert(partnerWriteStatus("has", "has") === 200, "own partner write is allowed");
+const hasActivities = await activitiesFor("has");
+const ordActivities = await activitiesFor("ord");
+assert(hasActivities.length === 10, "HAS activities");
+assert(ordActivities.length === 7, "ORD activities");
+assert((await updatesFor("has", "2026-12-10")).some((row) => row.updates.includes("Ministry of Economy")), "HAS email seed");
+let blocked = false;
+try {
+  await savePartnerUpdate("ord", { activityId: hasActivities[0]!.id, weekEnding: "2026-12-10", updates: "nope", plan: "", issues: "", discussion: "", addToLog: false });
+} catch {
+  blocked = true;
+}
+assert(blocked, "ORD cannot write a HAS activity");
+await savePartnerUpdate("has", { activityId: hasActivities[0]!.id, weekEnding: "2026-12-17", updates: "persist check", plan: "next", issues: "MoU delay", discussion: "raise with MoRR", addToLog: true });
+const saved = (await updatesFor("has", "2026-12-17")).find((row) => row.activityId === hasActivities[0]!.id);
+assert(saved?.updates === "persist check" && saved.addToLog, "partner edit persists");
+assert(!(await updatesFor("ord", "2026-12-17")).some((row) => row.updates === "persist check"), "ORD cannot read the HAS update");
+const linked = (await listIssues({})).find((issue) => issue.id === `log:${hasActivities[0]!.id}:2026-12-17`);
+assert(linked?.status === "Open" && linked.partnerId === "has", "issue stays on that activity and week");
+await saveIssueFields(linked!.id, { status: "In progress", actionBy: "UNDP", remarks: "following up" });
+await savePartnerUpdate("has", { activityId: hasActivities[0]!.id, weekEnding: "2026-12-17", updates: "persist check", plan: "next", issues: "MoU delay", discussion: "raise with MoRR", addToLog: true });
+const keptIssue = (await listIssues({})).find((issue) => issue.id === linked!.id);
+assert(keptIssue?.status === "In progress" && keptIssue.remarks === "following up", "issue status does not shuffle");
+const visible = (await consolidatedCheck());
+assert(visible, "UNDP consolidated view sees the partner edit");
+
+async function consolidatedCheck(): Promise<boolean> {
+  const { consolidatedUpdates } = await import("../lib/partner-queries");
+  const rows = await consolidatedUpdates({ week: "2026-12-17", partnerId: "has" });
+  return rows.some((row) => row.updates === "persist check");
+}
+
 console.log("verify ok", { staff: staff.length, projects: projects.length, missions: missions.length, workplans: workplans.length });
 }
 
